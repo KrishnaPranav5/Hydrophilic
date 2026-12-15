@@ -1,0 +1,374 @@
+{
+  "standards_version": "2026-12-stage2-v1",
+  "category_thresholds": {
+    "safe_min_probability": 0.75,
+    "moderate_min_probability": 0.40
+  },
+  "unit_assumptions": {
+    "pH": {
+      "db_column": "pH",
+      "unit": "pH units (dimensionless)",
+      "unit_status": "verified",
+      "assessable": true,
+      "notes": "Standard logarithmic pH scale (0-14)."
+    },
+    "Turbidity": {
+      "db_column": "Turbidity",
+      "unit": "NTU",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed Nephelometric Turbidity Units for academic demonstration; not independently verified in CSV metadata."
+    },
+    "Conductivity": {
+      "db_column": "Conductivity",
+      "unit": "uS/cm",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed microSiemens/cm (= umhos/cm) for academic demonstration."
+    },
+    "Iron": {
+      "db_column": "Iron",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Fe for academic demonstration."
+    },
+    "Nitrate": {
+      "db_column": "Nitrate",
+      "unit": "mg/L as NO3",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L reported as NO3 (not NO3-N) for academic demonstration."
+    },
+    "Chloride": {
+      "db_column": "Chloride",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Cl for academic demonstration."
+    },
+    "Lead": {
+      "db_column": "Lead",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Pb for academic demonstration."
+    },
+    "Zinc": {
+      "db_column": "Zinc",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Zn for academic demonstration."
+    },
+    "Fluoride": {
+      "db_column": "Fluoride",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as F for academic demonstration."
+    },
+    "Copper": {
+      "db_column": "Copper",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Cu for academic demonstration."
+    },
+    "Sulfate": {
+      "db_column": "Sulfate",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as SO4 for academic demonstration."
+    },
+    "Manganese": {
+      "db_column": "Manganese",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L as Mn for academic demonstration."
+    },
+    "Total Dissolved Solids": {
+      "db_column": "Total_Dissolved_Solids",
+      "unit": "mg/L",
+      "unit_status": "assumed",
+      "assessable": true,
+      "notes": "Assumed mg/L TDS for academic demonstration."
+    },
+    "Color": {
+      "db_column": "Color",
+      "unit": null,
+      "unit_status": "unverified_excluded",
+      "assessable": false,
+      "notes": "Stored as integer 0-4 category encoding; not comparable to BIS Hazen / Pt-Co units."
+    },
+    "Odor": {
+      "db_column": "Odor",
+      "unit": null,
+      "unit_status": "unverified_excluded",
+      "assessable": false,
+      "notes": "Dataset unit/scale not verified; BIS specifies qualitative Agreeable/Objectionable test."
+    },
+    "Chlorine": {
+      "db_column": "Chlorine",
+      "unit": null,
+      "unit_status": "unverified_excluded",
+      "assessable": false,
+      "notes": "Excluded until chemical form (free residual vs total chlorine), unit, and chlorination context are verified."
+    }
+  },
+  "drinking_standards": {
+    "bis_is10500": {
+      "title": "BIS IS 10500:2012 (Second Revision, incl. Amendments 1 & 2)",
+      "intended_use": "drinking_water",
+      "parameters": {
+        "pH": {
+          "min_acceptable": 6.5,
+          "max_acceptable": 8.5,
+          "max_permissible": null,
+          "relaxation": "No relaxation",
+          "unit": "pH units",
+          "basis": "physical_and_organoleptic",
+          "health_severity_tier": "bis_no_relaxation_operational",
+          "reference": "BIS IS 10500:2012 Table 1 (6.5-8.5, no relaxation)",
+          "notes": "Physical/organoleptic drinking-water compliance range (affects taste, pipe corrosion, and disinfection efficacy); kept strictly separate from CPCB non-potable classes."
+        },
+        "Turbidity": {
+          "min_acceptable": null,
+          "max_acceptable": 1.0,
+          "max_permissible": 5.0,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "NTU",
+          "basis": "operational",
+          "health_severity_tier": "serious_if_above_permissible",
+          "reference": "BIS IS 10500:2012 Table 1",
+          "notes": "Excess turbidity shields microorganisms and impairs disinfection."
+        },
+        "Total Dissolved Solids": {
+          "min_acceptable": null,
+          "max_acceptable": 500.0,
+          "max_permissible": 2000.0,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "aesthetic_palatability",
+          "health_severity_tier": "aesthetic_operational",
+          "reference": "BIS IS 10500:2012 Table 1",
+          "notes": "Affects taste and scaling; WHO lists no health-based TDS guideline."
+        },
+        "Iron": {
+          "min_acceptable": null,
+          "max_acceptable": 0.3,
+          "max_permissible": null,
+          "relaxation": "No relaxation",
+          "unit": "mg/L",
+          "basis": "aesthetic_organoleptic",
+          "health_severity_tier": "aesthetic_operational",
+          "reference": "BIS IS 10500:2012 Table 2 (0.3 mg/L, No relaxation)",
+          "notes": "WHO proposes no health-based guideline for Iron at drinking levels; excess (>0.3 mg/L) causes metallic taste and red/brown staining."
+        },
+        "Nitrate": {
+          "min_acceptable": null,
+          "max_acceptable": 45.0,
+          "max_permissible": null,
+          "relaxation": "No relaxation",
+          "unit": "mg/L as NO3",
+          "basis": "health_chemical",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "Non-relaxable health limit (risk of infant methemoglobinemia)."
+        },
+        "Chloride": {
+          "min_acceptable": null,
+          "max_acceptable": 250.0,
+          "max_permissible": 1000.0,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "aesthetic_palatability",
+          "health_severity_tier": "aesthetic_operational",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "WHO proposes no health-based guideline; causes salty taste and pipe corrosion."
+        },
+        "Lead": {
+          "min_acceptable": null,
+          "max_acceptable": 0.01,
+          "max_permissible": null,
+          "relaxation": "No relaxation",
+          "unit": "mg/L",
+          "basis": "health_toxic",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "BIS IS 10500:2012 Table 3 (Toxic Substances)",
+          "notes": "Cumulative toxicant; strict no-relaxation cap."
+        },
+        "Zinc": {
+          "min_acceptable": null,
+          "max_acceptable": 5.0,
+          "max_permissible": 15.0,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "aesthetic_palatability",
+          "health_severity_tier": "aesthetic_operational",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "WHO proposes no health-based guideline; astringent taste above ~3-5 mg/L."
+        },
+        "Fluoride": {
+          "min_acceptable": null,
+          "max_acceptable": 1.0,
+          "max_permissible": 1.5,
+          "relaxation": "Permissible in absence of alternate source (IS 10500:2012 baseline 1.5 mg/L)",
+          "unit": "mg/L",
+          "basis": "health_chemical",
+          "health_severity_tier": "serious_if_above_permissible",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "Excess fluoride causes dental and skeletal fluorosis."
+        },
+        "Copper": {
+          "min_acceptable": null,
+          "max_acceptable": 0.05,
+          "max_permissible": 1.5,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "dual_aesthetic_acceptable_and_health_permissible",
+          "health_severity_tier": "serious_if_above_permissible",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "Low acceptable threshold (0.05 mg/L) relates to staining/taste; 1.5 mg/L permissible cap protects against GI irritation."
+        },
+        "Sulfate": {
+          "min_acceptable": null,
+          "max_acceptable": 200.0,
+          "max_permissible": 400.0,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "aesthetic_palatability",
+          "health_severity_tier": "aesthetic_operational",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "WHO proposes no health-based guideline; laxative/taste effects at high levels."
+        },
+        "Manganese": {
+          "min_acceptable": null,
+          "max_acceptable": 0.1,
+          "max_permissible": 0.3,
+          "relaxation": "Permissible in absence of alternate source",
+          "unit": "mg/L",
+          "basis": "health_and_aesthetic",
+          "health_severity_tier": "serious_if_above_permissible",
+          "reference": "BIS IS 10500:2012 Table 2",
+          "notes": "Note stricter WHO 2nd Addendum provisional health guideline of 0.08 mg/L."
+        }
+      }
+    },
+    "who_gdwq_4th_ed": {
+      "title": "WHO Guidelines for Drinking-water Quality (4th Edition, incl. 1st & 2nd Addenda)",
+      "intended_use": "drinking_water",
+      "parameters": {
+        "Nitrate": {
+          "guideline_value": 50.0,
+          "is_provisional": false,
+          "unit": "mg/L as NO3",
+          "basis": "health_based",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "WHO GDWQ 4th Ed. (as nitrate)"
+        },
+        "Lead": {
+          "guideline_value": 0.01,
+          "is_provisional": true,
+          "unit": "mg/L",
+          "basis": "health_based",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "WHO GDWQ 4th Ed. (Provisional GV)"
+        },
+        "Fluoride": {
+          "guideline_value": 1.5,
+          "is_provisional": false,
+          "unit": "mg/L",
+          "basis": "health_based",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "WHO GDWQ 4th Ed."
+        },
+        "Copper": {
+          "guideline_value": 2.0,
+          "is_provisional": false,
+          "unit": "mg/L",
+          "basis": "health_based",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "WHO GDWQ 4th Ed."
+        },
+        "Manganese": {
+          "guideline_value": 0.08,
+          "is_provisional": true,
+          "unit": "mg/L",
+          "basis": "health_based",
+          "health_severity_tier": "serious_toxic_or_health",
+          "reference": "WHO GDWQ 4th Ed. 2nd Addendum (80 ug/L)"
+        },
+        "Turbidity": {
+          "guideline_value": 1.0,
+          "is_provisional": false,
+          "unit": "NTU",
+          "basis": "operational",
+          "health_severity_tier": "operational_disinfection",
+          "reference": "WHO GDWQ 4th Ed. (< 1 NTU target for disinfection efficacy)"
+        },
+        "pH": {
+          "guideline_value": null,
+          "min_operational": 6.5,
+          "max_operational": 8.0,
+          "unit": "pH units",
+          "basis": "operational",
+          "health_severity_tier": "operational_disinfection",
+          "reference": "WHO GDWQ 4th Ed. (no health-based GV; pH > 8.0 reduces free chlorine efficacy)"
+        }
+      },
+      "no_health_guideline_notes": {
+        "Iron": "Not of health concern at levels normally found in drinking water; staining/taste above ~0.3 mg/L.",
+        "Chloride": "Not of health concern at normal levels; taste/corrosion above ~250 mg/L.",
+        "Sulfate": "Not of health concern at normal levels; taste/cathartic threshold typically > 250-500 mg/L.",
+        "Zinc": "Not of health concern at normal levels; taste/appearance above ~3 mg/L.",
+        "Total Dissolved Solids": "Not of health concern at normal levels; palatability affected above ~1000 mg/L."
+      }
+    }
+  },
+  "intended_use_profiles": {
+    "irrigation_cooling_cpcb_class_e": {
+      "title": "CPCB Designated Best Use Class E / IS:2296 (Irrigation, Industrial Cooling, Controlled Waste Disposal)",
+      "reference": "CPCB Water Quality Criteria (Class E) & IS:2296",
+      "parameters": {
+        "pH": { "min": 6.0, "max": 8.5, "unit": "pH units" },
+        "Conductivity": { "min": null, "max": 2250.0, "unit": "uS/cm" },
+        "Total Dissolved Solids": { "min": null, "max": 2100.0, "unit": "mg/L" },
+        "Chloride": { "min": null, "max": 600.0, "unit": "mg/L" },
+        "Sulfate": { "min": null, "max": 1000.0, "unit": "mg/L" }
+      },
+      "required_missing_lab_tests": [
+        "Sodium Absorption Ratio (SAR <= 26 for CPCB Class E irrigation)",
+        "Boron (<= 2.0 mg/L for CPCB Class E irrigation)",
+        "Percent Sodium and microbial/pathogen screening if spray-irrigating edible crops"
+      ]
+    },
+    "construction_is456_2000": {
+      "title": "IS 456:2000 Clause 5.4 (Water for Mixing and Curing Concrete)",
+      "reference": "IS 456:2000 Clause 5.4, Table 1",
+      "parameters": {
+        "pH": { "min": 6.0, "max": null, "unit": "pH units" },
+        "Chloride_RCC": { "db_parameter": "Chloride", "min": null, "max": 500.0, "unit": "mg/L" },
+        "Chloride_PCC": { "db_parameter": "Chloride", "min": null, "max": 2000.0, "unit": "mg/L" },
+        "Sulfate": { "min": null, "max": 400.0, "unit": "mg/L" }
+      },
+      "required_missing_lab_tests": [
+        "IS 3025 Total Inorganic Solids (<= 3000 mg/L; TDS is NOT used as an equivalent)",
+        "IS 3025 Organic Solids (<= 200 mg/L) and Suspended Matter (<= 2000 mg/L)",
+        "Initial setting time & compressive strength comparison using site aggregate/cement if non-potable"
+      ]
+    },
+    "drinking_water_missing_lab_tests": [
+      "Total Coliforms / Thermotolerant Coliforms / E. coli (0 MPN or CFU per 100 mL per BIS IS 10500 / IS 15185)",
+      "Free Residual Chlorine verification at point of use (min 0.2 mg/L when chlorinated)",
+      "Toxic trace & chemical checks not present in dataset (e.g., Arsenic, Cadmium, Chromium, Mercury, Cyanide, Pesticides)",
+      "Quantitative Color (Hazen / Pt-Co) and qualitative Odor (Agreeable) testing under NABL laboratory conditions"
+    ],
+    "industrial_process_missing_lab_tests": [
+      "Process-specific Hardness (Ca/Mg), Alkalinity, Silica, and Biological Fouling indicators",
+      "Site heat-exchanger / boiler / process-water tolerance testing before industrial commissioning"
+    ]
+  }
+}

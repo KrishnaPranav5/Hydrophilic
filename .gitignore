@@ -1,0 +1,35 @@
+
+# Virtual environments
+.venv/
+venv/
+
+# Sensitive credentials
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Generated reports
+generated_reports/
+
+# Training datasets
+*.csv
+*.parquet
+
+# Frontend dependencies
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

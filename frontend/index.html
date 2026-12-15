@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Hydrophilic — Water Quality Monitoring and Analysis System</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css?v=20261207_4">
+    <link rel="stylesheet" href="css/home.css?v=20261207_4">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-brand">Hydrophilic</span>
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-expanded="true"
+                aria-controls="sidebarNav"
+                aria-label="Collapse sidebar"
+            >
+                &laquo;
+            </button>
+        </div>
+
+        <nav id="sidebarNav" class="sidebar-nav" aria-label="Primary">
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link" aria-current="page">
+                        <span class="nav-badge" aria-hidden="true">H</span>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="map.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">C</span>
+                        <span class="nav-label">Critical Region Identification</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="historical.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">T</span>
+                        <span class="nav-label">Historical Trend Analysis</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-container home-container">
+            <section class="home-hero" aria-labelledby="heroHeading">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">INTELLIGENT WATER QUALITY MANAGEMENT</p>
+                    <h1 id="heroHeading" class="hero-title">Hydrophilic</h1>
+                    <p class="hero-tagline">Turning Water Quality Data into Actionable Insights.</p>
+                    <p class="hero-description">
+                        Empowering municipal authorities with machine learning, geographical intelligence and AI-assisted water treatment recommendations.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="map.html" class="hero-cta">Explore Water Quality</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <span class="hero-ripple hero-ripple-outer"></span>
+                    <span class="hero-ripple hero-ripple-inner"></span>
+                    <img
+                        src="images/hero-water-illustration.svg"
+                        alt=""
+                        class="hero-illustration"
+                        width="400"
+                        height="340"
+                    >
+                </div>
+            </section>
+
+            <section class="modules-section" aria-labelledby="modulesHeading">
+                <h2 id="modulesHeading" class="modules-heading">Explore Our Modules</h2>
+
+                <div class="modules-grid">
+                    <article class="module-card">
+                        <figure class="module-preview">
+                            <img
+                                src="images/home-map-preview.png"
+                                alt="Sample Telangana district map showing Safe, Moderate, and Critical classifications"
+                                class="module-preview-img"
+                                width="640"
+                                height="669"
+                            >
+                            <figcaption class="preview-badge">Sample preview</figcaption>
+                        </figure>
+
+                        <div class="module-card-body">
+                            <h3 class="module-card-title">
+                                <a href="map.html" class="card-link">Critical Region Identification</a>
+                            </h3>
+                            <p class="module-card-desc">
+                                Identify potentially unsafe regions through interactive geographical water quality assessments.
+                            </p>
+                            <ul class="module-features" aria-label="Critical Region Identification features">
+                                <li>Latest Recorded District Assessment</li>
+                                <li>Monthly Water-Body Investigation</li>
+                                <li>Dynamic Risk Classification</li>
+                            </ul>
+                        </div>
+
+                        <footer class="module-card-footer">
+                            <span class="module-cta" aria-hidden="true">Explore Regions &rarr;</span>
+                        </footer>
+                    </article>
+
+                    <article class="module-card">
+                        <figure class="module-preview">
+                            <img
+                                src="images/home-trend-preview.png"
+                                alt="Sample analytical trend graph showing Safe and Unsafe probability curves over time"
+                                class="module-preview-img"
+                                width="1000"
+                                height="550"
+                            >
+                            <figcaption class="preview-badge">Sample preview</figcaption>
+                        </figure>
+
+                        <div class="module-card-body">
+                            <h3 class="module-card-title">
+                                <a href="historical.html" class="card-link">Historical Trend Analysis</a>
+                            </h3>
+                            <p class="module-card-desc">
+                                Understand water quality variations over time through detailed analytical reports.
+                            </p>
+                            <ul class="module-features" aria-label="Historical Trend Analysis features">
+                                <li>Safe and Unsafe Probability Trends</li>
+                                <li>Water Quality Parameter Analysis</li>
+                                <li>Historical Reports</li>
+                            </ul>
+                        </div>
+
+                        <footer class="module-card-footer">
+                            <span class="module-cta" aria-hidden="true">Analyze Trends &rarr;</span>
+                        </footer>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/main.js?v=20261207_4"></script>
+</body>
+</html>

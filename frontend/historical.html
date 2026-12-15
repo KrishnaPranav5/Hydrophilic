@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Trend Analysis | Water Quality Monitoring and Analysis System</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-brand">Hydrophilic</span>
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-expanded="true"
+                aria-controls="sidebarNav"
+                aria-label="Collapse sidebar"
+            >
+                &laquo;
+            </button>
+        </div>
+
+        <nav id="sidebarNav" class="sidebar-nav" aria-label="Primary">
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">H</span>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="map.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">C</span>
+                        <span class="nav-label">Critical Region Identification</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="historical.html" class="nav-link" aria-current="page">
+                        <span class="nav-badge" aria-hidden="true">T</span>
+                        <span class="nav-label">Historical Trend Analysis</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-container">
+            <header class="page-header">
+                <h1>Historical Trend Analysis</h1>
+                <p class="page-description">
+                    Select a district and a water body to view its recorded historical summary and water quality trend graphs.
+                </p>
+            </header>
+
+            <section class="panel selection-bar" aria-label="Location selection">
+                <div class="field-group">
+                    <label for="districtSelectBtn">District</label>
+                    <button
+                        type="button"
+                        id="districtSelectBtn"
+                        class="selection-input selection-trigger is-placeholder"
+                    >
+                        Click to select a district
+                    </button>
+                </div>
+
+                <div class="field-group">
+                    <label for="waterBodySelectBtn">Water Body</label>
+                    <button
+                        type="button"
+                        id="waterBodySelectBtn"
+                        class="selection-input selection-trigger is-placeholder"
+                        disabled
+                    >
+                        Select a district first
+                    </button>
+                </div>
+            </section>
+
+            <p id="historicalStatusMessage" class="info-error" hidden></p>
+
+            <section id="historicalSummarySection" class="panel summary-area" aria-label="Selected water body summary" hidden>
+                <div class="historical-summary-grid">
+                    <div class="summary-metric">
+                        <span class="summary-label">Water Body</span>
+                        <span id="summaryWaterBody" class="summary-value"></span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="summary-label">District</span>
+                        <span id="summaryDistrict" class="summary-value"></span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="summary-label">Source Category</span>
+                        <span id="summarySource" class="summary-value"></span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="summary-label">Total Recorded Samples</span>
+                        <span id="summaryTotalSamples" class="summary-value"></span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="summary-label">Sample Date Range</span>
+                        <span id="summaryDateRange" class="summary-value"></span>
+                    </div>
+                    <div class="summary-metric">
+                        <span class="summary-label">Prediction Counts</span>
+                        <span id="summaryPredictionCounts" class="summary-value"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="historicalChartsSection" class="charts-grid" aria-label="Historical water quality graphs" hidden>
+                <article class="panel chart-card">
+                    <h2>Safe and Unsafe Probability Trend</h2>
+                    <div class="chart-body">
+                        <p id="probChartMessage" class="chart-state-msg" hidden></p>
+                        <img id="probChartImg" class="chart-image" alt="Safe and Unsafe Probability Trend graph" hidden>
+                    </div>
+                </article>
+
+                <article class="panel chart-card">
+                    <div class="chart-card-header">
+                        <h2>Water Quality Parameter Trend</h2>
+                        <div class="parameter-control">
+                            <label for="parameterSelect">Parameter:</label>
+                            <select id="parameterSelect" class="parameter-select">
+                                <option value="pH" selected>pH</option>
+                                <option value="Iron">Iron</option>
+                                <option value="Nitrate">Nitrate</option>
+                                <option value="Chloride">Chloride</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Zinc">Zinc</option>
+                                <option value="Color">Color</option>
+                                <option value="Turbidity">Turbidity</option>
+                                <option value="Fluoride">Fluoride</option>
+                                <option value="Copper">Copper</option>
+                                <option value="Odor">Odor</option>
+                                <option value="Sulfate">Sulfate</option>
+                                <option value="Conductivity">Conductivity</option>
+                                <option value="Chlorine">Chlorine</option>
+                                <option value="Manganese">Manganese</option>
+                                <option value="Total_Dissolved_Solids">Total Dissolved Solids</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <p id="paramChartMessage" class="chart-state-msg" hidden></p>
+                        <img id="paramChartImg" class="chart-image" alt="Water Quality Parameter Trend graph" hidden>
+                    </div>
+                </article>
+
+                <article class="panel chart-card">
+                    <h2>Safe and Unsafe Prediction Distribution</h2>
+                    <div class="chart-body">
+                        <p id="distChartMessage" class="chart-state-msg" hidden></p>
+                        <img id="distChartImg" class="chart-image" alt="Safe and Unsafe Prediction Distribution doughnut chart" hidden>
+                    </div>
+                </article>
+
+                <article class="panel chart-card">
+                    <h2>Turbidity Trend</h2>
+                    <div class="chart-body">
+                        <p id="turbidityChartMessage" class="chart-state-msg" hidden></p>
+                        <img id="turbidityChartImg" class="chart-image" alt="Turbidity Trend graph" hidden>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <!-- District Selection Modal -->
+    <dialog id="districtDialog" class="selection-dialog" aria-labelledby="districtDialogTitle">
+        <div class="dialog-header">
+            <h2 id="districtDialogTitle">Select District</h2>
+            <button
+                type="button"
+                id="closeDistrictDialogBtn"
+                class="dialog-close-btn"
+                aria-label="Close district selection"
+            >
+                &times;
+            </button>
+        </div>
+        <div class="dialog-body">
+            <label for="districtSearchInput" class="visually-hidden">Search district</label>
+            <input
+                type="text"
+                id="districtSearchInput"
+                class="dialog-search-input"
+                placeholder="Search district by name..."
+                autocomplete="off"
+                autofocus
+            >
+            <div id="districtList" class="dialog-list" role="list"></div>
+        </div>
+    </dialog>
+
+    <!-- Water Body Selection Modal -->
+    <dialog id="waterBodyDialog" class="selection-dialog" aria-labelledby="waterBodyDialogTitle">
+        <div class="dialog-header">
+            <div>
+                <h2 id="waterBodyDialogTitle">Select Water Body</h2>
+                <p id="waterBodyDialogSubtitle" class="dialog-subtitle"></p>
+            </div>
+            <button
+                type="button"
+                id="closeWaterBodyDialogBtn"
+                class="dialog-close-btn"
+                aria-label="Close water body selection"
+            >
+                &times;
+            </button>
+        </div>
+        <div class="dialog-body">
+            <label for="waterBodySearchInput" class="visually-hidden">Search water body</label>
+            <input
+                type="text"
+                id="waterBodySearchInput"
+                class="dialog-search-input"
+                placeholder="Search water body by name..."
+                autocomplete="off"
+                autofocus
+            >
+            <div id="waterBodyList" class="dialog-list" role="list"></div>
+        </div>
+    </dialog>
+
+    <script src="js/main.js"></script>
+    <script src="js/historical.js"></script>
+</body>
+</html>

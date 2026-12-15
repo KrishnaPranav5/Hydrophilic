@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Region Identification | Water Quality Monitoring and Analysis System</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css?v=20261207_3">
+    <link rel="stylesheet" href="css/advisor.css?v=20261207_3">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-brand">Hydrophilic</span>
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-expanded="true"
+                aria-controls="sidebarNav"
+                aria-label="Collapse sidebar"
+            >
+                &laquo;
+            </button>
+        </div>
+
+        <nav id="sidebarNav" class="sidebar-nav" aria-label="Primary">
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">H</span>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="map.html" class="nav-link" aria-current="page">
+                        <span class="nav-badge" aria-hidden="true">C</span>
+                        <span class="nav-label">Critical Region Identification</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="historical.html" class="nav-link">
+                        <span class="nav-badge" aria-hidden="true">T</span>
+                        <span class="nav-label">Historical Trend Analysis</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-container">
+            <header class="page-header">
+                <h1>Critical Region Identification</h1>
+            </header>
+
+            <div class="map-layout">
+                <div class="map-left-column">
+                    <section class="panel map-panel" aria-label="Telangana district map">
+                        <div id="mapAssessmentLabel" class="map-assessment-label" aria-live="polite">
+                            <span class="map-assessment-placeholder">All districts shown in neutral grey. Hover a district for its latest recorded category, or click to select.</span>
+                        </div>
+                        <div id="mapViewport" class="map-viewport">
+                            <div id="mapStage" class="map-stage">
+                                <!-- Visual layer: 33 individual district PNGs and CSS mask tint overlays -->
+                                <div id="mapVisualLayer" class="map-visual-layer" aria-hidden="true"></div>
+
+                                <!-- Interaction layer: stationary transparent PNG mapped to HTML <area> polygons -->
+                                <img
+                                    id="mapHitImage"
+                                    class="map-hit-surface"
+                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+                                    alt="Interactive map of the 33 districts of Telangana"
+                                    usemap="#telanganaDistrictMap"
+                                >
+                                <map id="telanganaDistrictMap" name="telanganaDistrictMap"></map>
+
+                                <!-- Hover / focus tooltip -->
+                                <div id="mapTooltip" class="map-tooltip" role="tooltip" hidden></div>
+                            </div>
+                        </div>
+                        <p id="mapLoadStatus" class="map-load-status" hidden></p>
+                    </section>
+
+                    <section
+                        id="advisorPanel"
+                        class="panel advisor-panel"
+                        aria-labelledby="advisorPanelHeading"
+                        hidden
+                    ></section>
+                </div>
+
+                <aside class="panel info-panel" aria-label="District water quality information">
+                    <h2>District Information</h2>
+                    <div id="districtInfoContent" class="district-info-content">
+                        <p class="placeholder-text">
+                            Select a district to view its water quality information.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js?v=20261207_3"></script>
+    <script src="js/advisor.js?v=20261207_3"></script>
+    <script src="js/map.js?v=20261207_3"></script>
+</body>
+</html>

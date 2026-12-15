@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+mysql-connector-python
+matplotlib
+numpy
+scikit-learn==1.9.1
+joblib>=1.6.0,<2.0
+pandas>=3.1.2,<4.0
+shap==0.54.1
+google-genai==3.7.0

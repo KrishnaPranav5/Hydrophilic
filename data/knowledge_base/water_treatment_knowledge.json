@@ -1,0 +1,2161 @@
+{
+  "knowledge_base_version": "2026-12-stage4-treatment-v2",
+  "standards_dependency_version": "2026-12-stage2-v1",
+  "unit_and_trigger_policy": {
+    "standards_truth_source": "data/knowledge_base/water_quality_standards.json",
+    "provisional_trigger_rule": "Treatment entries triggered by assumed measurement units remain provisional and require confirmatory NABL/accredited laboratory analysis prior to field dosing or commissioning.",
+    "excluded_parameters": [
+      "Color",
+      "Odor",
+      "Chlorine"
+    ],
+    "excluded_parameter_rule": "Color (0-4 dataset code), Odor (unverified unit/scale), and Chlorine (unverified form and context) must never auto-trigger parameter-specific treatment from dataset values alone.",
+    "source_features_note": "Source_Ground and Source_Lake are ML source indicators, not contaminants or treatment targets; source type informs pretreatment and oxidation-state expectations."
+  },
+  "references": {
+    "REF-CPHEEO-1999-CH8": {
+      "reference_id": "REF-CPHEEO-1999-CH8",
+      "title": "Manual on Water Supply and Treatment — Chapter 8: Water Treatment (Aeration, Coagulation, Flocculation, Sedimentation and Filtration)",
+      "organization": "Central Public Health and Environmental Engineering Organisation (CPHEEO), Ministry of Urban Development (now MoHUA), Government of India",
+      "edition_or_year": "3rd Edition, Revised and Updated, May 1999",
+      "section_or_chapter": "Chapter 8",
+      "source_url": "https://mohua.gov.in/",
+      "applicable_context": "Conventional clarification, turbidity removal, aeration, sand filtration, and pretreatment prior to disinfection or membrane systems",
+      "verification_status": "chapter_index_verified",
+      "notes": "Chapter structure verified via MoHUA/CPHEEO documentation index; specific full-text page numbers not directly extracted offline."
+    },
+    "REF-CPHEEO-1999-CH9": {
+      "reference_id": "REF-CPHEEO-1999-CH9",
+      "title": "Manual on Water Supply and Treatment — Chapter 9: Disinfection",
+      "organization": "Central Public Health and Environmental Engineering Organisation (CPHEEO), Ministry of Urban Development (now MoHUA), Government of India",
+      "edition_or_year": "3rd Edition, Revised and Updated, May 1999",
+      "section_or_chapter": "Chapter 9",
+      "source_url": "https://mohua.gov.in/",
+      "applicable_context": "Drinking water chlorination practices, free residual chlorine, and microbial barrier verification",
+      "verification_status": "chapter_index_verified",
+      "notes": "Verified from CPHEEO 1999 Table of Contents and disinfection guidance summary."
+    },
+    "REF-CPHEEO-1999-CH10": {
+      "reference_id": "REF-CPHEEO-1999-CH10",
+      "title": "Manual on Water Supply and Treatment — Chapter 10 (Specific Water Treatment Processes: Iron, Manganese, Defluoridation, Taste, Odor, Softening/Demineralisation/RO)",
+      "organization": "Central Public Health and Environmental Engineering Organisation (CPHEEO), Ministry of Urban Development (now MoHUA), Government of India",
+      "edition_or_year": "3rd Edition, Revised and Updated, May 1999",
+      "section_or_chapter": "Chapter 10 (indexed as Ch. 9/10 across editions)",
+      "source_url": "https://mohua.gov.in/",
+      "applicable_context": "Specialized removal of iron, manganese, fluoride, dissolved solids, color, taste, and odor",
+      "verification_status": "chapter_index_verified",
+      "notes": "Covers iron/manganese removal, defluoridation, activated carbon, ion exchange demineralization, and reverse osmosis; specific PDF page numbers unresolved offline."
+    },
+    "REF-WHO-GDWQ-2022-CH5-6": {
+      "reference_id": "REF-WHO-GDWQ-2022-CH5-6",
+      "title": "Guidelines for drinking-water quality: fourth edition incorporating the first and second addenda — Chapters 5 & 6 (Surveillance, Safe Storage, Disinfection & Emergencies)",
+      "organization": "World Health Organization (WHO)",
+      "edition_or_year": "4th Edition incorporating 1st and 2nd Addenda, 2022 (ISBN 978-92-4-004506-4)",
+      "section_or_chapter": "Chapters 5 & 6 (and Microbial Safety Framework)",
+      "source_url": "https://www.who.int/",
+      "applicable_context": "Multiple-barrier protection, point-of-use free residual chlorine verification targets (0.2-0.5 mg/L), safe storage vessels, and prevention of recontamination",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Official WHO ISBN and chapter summaries inspected; numeric microbial targets reside in water_quality_standards.json or WHO text."
+    },
+    "REF-WHO-GDWQ-2022-CH8": {
+      "reference_id": "REF-WHO-GDWQ-2022-CH8",
+      "title": "Guidelines for drinking-water quality: fourth edition incorporating the first and second addenda — Chapter 8: Chemical Aspects (Section 8.4 Treatment & Annex 5)",
+      "organization": "World Health Organization (WHO)",
+      "edition_or_year": "4th Edition incorporating 1st and 2nd Addenda, 2022 (ISBN 978-92-4-004506-4)",
+      "section_or_chapter": "Chapter 8 (8.4 Treatment, 8.4.3 Corrosion Control) & Annex 5",
+      "source_url": "https://www.who.int/",
+      "applicable_context": "Chemical treatment selection, DBP precursor control, corrosion control for lead and copper, and point-of-use treatment",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Inspected via WHO GDWQ 2022 Chapter 8 and Annex 5 overview."
+    },
+    "REF-WHO-GDWQ-2022-CH12": {
+      "reference_id": "REF-WHO-GDWQ-2022-CH12",
+      "title": "Guidelines for drinking-water quality: fourth edition incorporating the first and second addenda — Chapter 12: Chemical Fact Sheets",
+      "organization": "World Health Organization (WHO)",
+      "edition_or_year": "4th Edition incorporating 1st and 2nd Addenda, 2022 (ISBN 978-92-4-004506-4)",
+      "section_or_chapter": "Chapter 12 (Nitrate, Lead, Copper, Fluoride, Manganese, Chlorine, Taste/Odour)",
+      "source_url": "https://www.who.int/",
+      "applicable_context": "Contaminant-specific treatment feasibility (ion exchange/RO for nitrate, oxidation-filtration for manganese, corrosion control for lead/copper, dechlorination)",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Chemical fact sheets and treatment feasibility summaries inspected."
+    },
+    "REF-BIS-IS10500-2012": {
+      "reference_id": "REF-BIS-IS10500-2012",
+      "title": "IS 10500:2012 Drinking Water — Specification (Second Revision, including Amendments 1 & 2)",
+      "organization": "Bureau of Indian Standards (BIS)",
+      "edition_or_year": "2012 (incl. Amendments 1 & 2)",
+      "section_or_chapter": "Tables 1, 2, 3 and Clause 4 (Virological, Bacteriological & Verification Testing)",
+      "source_url": null,
+      "applicable_context": "Indian statutory drinking-water compliance verification, microbial absence requirements, and post-treatment testing",
+      "verification_status": "citation_verified_full_text_paywalled",
+      "notes": "Full BIS PDF is commercial/portal-gated; numeric drinking-water limits already verified and maintained in water_quality_standards.json."
+    },
+    "REF-CGWB-NEERI-DEFLUO": {
+      "reference_id": "REF-CGWB-NEERI-DEFLUO",
+      "title": "Indian Defluoridation and Groundwater Iron/Manganese Mitigation Technical Guidance (Nalgonda Technique & Activated Alumina Processes)",
+      "organization": "Central Ground Water Board (CGWB) / National Environmental Engineering Research Institute (NEERI)",
+      "edition_or_year": "Established Indian Groundwater Mitigation Guidance",
+      "section_or_chapter": "Domestic & Community Defluoridation (Nalgonda Fill-and-Draw, Activated Alumina) and Groundwater Oxidation-Filtration",
+      "source_url": null,
+      "applicable_context": "Defluoridation in Indian hard-rock groundwater belts (including Telangana) and iron/manganese oxidation-filtration with sludge disposal",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Process mechanics verified from CGWB/NEERI technical summaries; no single unified public PDF URL resolved."
+    },
+    "REF-MOHUA-DFT-2023": {
+      "reference_id": "REF-MOHUA-DFT-2023",
+      "title": "Updated Manual on Water Supply and Treatment Systems (Drink from Tap — Parts A, B & C)",
+      "organization": "Ministry of Housing and Urban Affairs (MoHUA) / CPHEEO, Government of India",
+      "edition_or_year": "2023/2024",
+      "section_or_chapter": "Part A (Design), Part B (O&M), Part C (Management)",
+      "source_url": "https://mohua.gov.in/",
+      "applicable_context": "Urban municipal 24x7 potable distribution integrity, continuous residual monitoring, and treatment plant operation",
+      "verification_status": "portal_index_verified",
+      "notes": "Confirmed on MoHUA Manuals and Advisories portal; individual internal part numbers not downloaded."
+    }
+  },
+  "parameters": {
+    "pH": {
+      "parameter_name": "pH",
+      "db_column": "pH",
+      "applicable_unit": "pH units (dimensionless)",
+      "unit_verification_status": "verified",
+      "trigger_policy": "verified_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-PH-NEUT-01",
+          "method_name": "Controlled pH Adjustment (Acid or Alkali Neutralization / Calcite Contact)",
+          "parameter_name": "pH",
+          "db_column": "pH",
+          "applicable_unit": "pH units (dimensionless)",
+          "unit_verification_status": "verified",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample pH falls outside BIS IS 10500 acceptable compliance limits (< 6.5 or > 8.5), or pH conditioning is explicitly required upstream of another unit process. Note: pH between 8.0 and 8.5 remains BIS-compliant and invokes WHO chlorination-efficiency monitoring as conditional operational guidance, not mandatory acid correction.",
+            "source_notes": "Low-pH groundwater often needs calcite/alkali addition; high-pH surface/lake water may need controlled acidification to preserve disinfection and reduce scaling."
+          },
+          "purpose": "Restore pH within BIS potable limits (6.5-8.5), optimize disinfection and downstream adsorption/coagulation efficiency, and prevent pipe corrosion or mineral scaling.",
+          "required_pretreatment": [
+            "Laboratory measurement of raw-water total alkalinity, acidity, hardness, and buffering capacity via jar/titration testing before selecting acid or alkali reagent."
+          ],
+          "process_steps": [
+            "Measure baseline raw-water pH and alkalinity to determine whether acid reduction or alkali addition is required.",
+            "Pass mildly acidic water through a limestone/calcite contactor or feed food-grade alkali (lime or soda ash) via a calibrated dosing pump.",
+            "Apply controlled mineral acid or carbon dioxide gas dosing in a mixed reaction tank if raw water pH is excessively alkaline.",
+            "Provide rapid hydraulic mixing followed by a stabilization detention period to reach chemical equilibrium.",
+            "Verify stabilized effluent pH and Langelier/corrosion balance inline before releasing water to filtration, disinfection, or distribution."
+          ],
+          "treatment_limitations": [
+            "pH adjustment alone does not remove dissolved toxic metals, fluoride, nitrate, chloride, or pathogens.",
+            "Over-dosing alkali in hard water causes calcium carbonate precipitation and scaling in pipelines and RO membranes.",
+            "Fixed chemical dosages cannot be prescribed without site-specific jar and alkalinity titration testing."
+          ],
+          "post_treatment_verification": [
+            "Continuous or grab pH verification within target window (6.5-8.5 BIS; <= 8.0 preferred where free chlorination is applied).",
+            "Alkalinity, total hardness, and corrosion-index check prior to distribution."
+          ],
+          "operational_and_safety_considerations": [
+            "Use secondary containment, PPE, eye-wash stations, and calibrated dosing interlocks when handling corrosive acids or alkalis.",
+            "Prevent sudden pH swings that could mobilize existing lead or copper scale inside older municipal distribution mains."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH8",
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-PH-NEUT-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Measure baseline raw-water pH and alkalinity to determine whether acid reduction or alkali addition is required.",
+              "concise_text": "Test raw water pH and alkalinity to choose acid or alkali dosing."
+            },
+            {
+              "step_id": "TRT-PH-NEUT-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Pass mildly acidic water through a limestone/calcite contactor or feed food-grade alkali (lime or soda ash) via a calibrated dosing pump.",
+              "concise_text": "For low pH, pass through calcite media or feed calibrated food-grade alkali."
+            },
+            {
+              "step_id": "TRT-PH-NEUT-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Apply controlled mineral acid or carbon dioxide gas dosing in a mixed reaction tank if raw water pH is excessively alkaline.",
+              "concise_text": "For high pH, apply controlled mineral acid or CO2 dosing with mixing."
+            },
+            {
+              "step_id": "TRT-PH-NEUT-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Provide rapid hydraulic mixing followed by a stabilization detention period to reach chemical equilibrium.",
+              "concise_text": "Mix and detain water briefly to stabilize chemical equilibrium."
+            },
+            {
+              "step_id": "TRT-PH-NEUT-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Verify stabilized effluent pH and Langelier/corrosion balance inline before releasing water to filtration, disinfection, or distribution.",
+              "concise_text": "Verify outlet pH (6.5-8.5) and corrosion balance before distribution."
+            }
+          ]
+        }
+      ]
+    },
+    "Iron": {
+      "parameter_name": "Iron",
+      "db_column": "Iron",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-FE-OXFILT-01",
+          "method_name": "Aeration / Oxidation Followed by Sedimentation and Media Filtration",
+          "parameter_name": "Iron",
+          "db_column": "Iron",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Iron exceeds BIS IS 10500 Table 2 no-relaxation limit (0.3 mg/L, provisional under assumed unit).",
+            "source_notes": "Especially relevant for anaerobic groundwater containing dissolved ferrous iron (Fe2+) that precipitates on air exposure; surface lakes may hold organic-bound iron needing coagulation."
+          },
+          "purpose": "Oxidize soluble ferrous iron into insoluble ferric hydroxide precipitates and capture them via granular filtration to prevent metallic taste, staining, and pipe encrustation.",
+          "required_pretreatment": [
+            "Verify whether iron is dissolved ferrous (Fe2+), precipitated ferric (Fe3+), or organically complexed, and verify raw pH (> 7.0 favors atmospheric oxidation)."
+          ],
+          "process_steps": [
+            "Confirm iron speciation and pH in the laboratory (provisional trigger requires confirmatory mg/L measurement).",
+            "Aerate raw water through cascade trays, spray nozzles, or diffused air basins to introduce dissolved oxygen (adjust pH upward if strongly acidic).",
+            "Provide a reaction and settling detention tank so oxidized ferric hydroxide flocs grow and settle (adding coagulant if colloidal/organic iron persists).",
+            "Filter supernatant through a rapid sand, dual-media, or catalytic greensand/Birm pressure filter bed.",
+            "Backwash filter beds on head-loss triggers, safely dewater iron sludge, and test filtrate iron prior to distribution."
+          ],
+          "treatment_limitations": [
+            "Simple aeration alone is slow at low pH (< 6.5) or when iron is complexed with humic organic matter or silicates.",
+            "Requires regular filter backwashing to prevent iron bacterial fouling and pressure buildup.",
+            "Iron-bearing backwash water and sludge cannot be discharged untreated into potable catchments."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory laboratory total and dissolved Iron check (< 0.3 mg/L).",
+            "Filtrate turbidity (< 1 NTU) check prior to chlorination."
+          ],
+          "operational_and_safety_considerations": [
+            "If chemical oxidants (chlorine or potassium permanganate) supplement aeration for complexed iron, manage oxidant storage and avoid over-dosing manganese-green discoloration or DBPs."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-CGWB-NEERI-DEFLUO",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-FE-OXFILT-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Confirm iron speciation and pH in the laboratory (provisional trigger requires confirmatory mg/L measurement).",
+              "concise_text": "Confirm lab iron speciation and pH under verified mg/L testing."
+            },
+            {
+              "step_id": "TRT-FE-OXFILT-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Aerate raw water through cascade trays, spray nozzles, or diffused air basins to introduce dissolved oxygen (adjust pH upward if strongly acidic).",
+              "concise_text": "Aerate raw water (cascade trays or diffused air) to oxidize dissolved iron."
+            },
+            {
+              "step_id": "TRT-FE-OXFILT-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Provide a reaction and settling detention tank so oxidized ferric hydroxide flocs grow and settle (adding coagulant if colloidal/organic iron persists).",
+              "concise_text": "Detain in a settling tank (add coagulant if organic iron persists)."
+            },
+            {
+              "step_id": "TRT-FE-OXFILT-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Filter supernatant through a rapid sand, dual-media, or catalytic greensand/Birm pressure filter bed.",
+              "concise_text": "Filter through rapid sand, dual-media, or catalytic greensand/Birm beds."
+            },
+            {
+              "step_id": "TRT-FE-OXFILT-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Backwash filter beds on head-loss triggers, safely dewater iron sludge, and test filtrate iron prior to distribution.",
+              "concise_text": "Backwash media cleanly, dewater iron sludge, and verify outlet Iron < 0.3 mg/L."
+            }
+          ]
+        }
+      ]
+    },
+    "Nitrate": {
+      "parameter_name": "Nitrate",
+      "db_column": "Nitrate",
+      "applicable_unit": "mg/L as NO3",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-NO3-IX-01",
+          "method_name": "Nitrate-Selective Anion Exchange",
+          "parameter_name": "Nitrate",
+          "db_column": "Nitrate",
+          "applicable_unit": "mg/L as NO3",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Nitrate exceeds BIS 45 mg/L as NO3 or WHO 50 mg/L as NO3 (provisional under assumed NO3 unit).",
+            "source_notes": "Requires moderate TDS/sulfate background; high sulfate competes for exchange sites unless nitrate-selective resin is used."
+          },
+          "purpose": "Exchange dissolved nitrate anions with chloride/bicarbonate ions on a specialized resin bed to eliminate infant methemoglobinemia risk.",
+          "required_pretreatment": [
+            "Confirmatory NO3- vs NO3-N ion measurement and screening for competing sulfate, chloride, turbidity, iron, and organic fouling."
+          ],
+          "process_steps": [
+            "Verify nitrate chemical basis (mg/L as NO3) and remove suspended solids, iron, or manganese upstream to protect resin beads.",
+            "Pass clarified raw water downward through a pressurized column packed with nitrate-selective strong-base anion exchange resin.",
+            "Monitor treated effluent breakthrough closely so sulfate-rich waters do not trigger nitrate 'dumping' above feed concentration.",
+            "Regenerate exhausted resin beds offline using food-grade sodium chloride brine and rinse thoroughly before returning to service.",
+            "Stabilize product water corrosivity and dispose of spent high-nitrate/high-salt regenerant brine under environmental permits."
+          ],
+          "treatment_limitations": [
+            "Conventional coagulation, sedimentation, sand filtration, and boiling do NOT remove dissolved nitrate.",
+            "Non-selective anion resins can 'dump' accumulated nitrate into product water if sulfate levels exceed exchange equilibrium.",
+            "Spent chloride-nitrate regenerant brine requires specialized disposal and raises effluent chloride/corrosivity slightly."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory outlet Nitrate (and Nitrite) laboratory check below 45 mg/L as NO3.",
+            "Effluent chloride, pH, and corrosion balance check."
+          ],
+          "operational_and_safety_considerations": [
+            "Strictly prevent potable supply release during resin regeneration or breakthrough.",
+            "Issue interim bottled/alternate potable advisory for infants while nitrate exceeds 45 mg/L because boiling concentrates nitrate rather than removing it."
+          ],
+          "reference_ids": [
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-NO3-IX-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Verify nitrate chemical basis (mg/L as NO3) and remove suspended solids, iron, or manganese upstream to protect resin beads.",
+              "concise_text": "Verify nitrate (mg/L as NO3) and pre-filter solids, iron, and manganese."
+            },
+            {
+              "step_id": "TRT-NO3-IX-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Pass clarified raw water downward through a pressurized column packed with nitrate-selective strong-base anion exchange resin.",
+              "concise_text": "Treat clarified water in nitrate-selective anion exchange resin columns."
+            },
+            {
+              "step_id": "TRT-NO3-IX-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Monitor treated effluent breakthrough closely so sulfate-rich waters do not trigger nitrate 'dumping' above feed concentration.",
+              "concise_text": "Monitor effluent continuously to prevent sulfate-driven nitrate dumping."
+            },
+            {
+              "step_id": "TRT-NO3-IX-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Regenerate exhausted resin beds offline using food-grade sodium chloride brine and rinse thoroughly before returning to service.",
+              "concise_text": "Regenerate resin with food-grade brine and rinse before restarting service."
+            },
+            {
+              "step_id": "TRT-NO3-IX-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Stabilize product water corrosivity and dispose of spent high-nitrate/high-salt regenerant brine under environmental permits.",
+              "concise_text": "Stabilize water corrosivity and dispose of spent brine under permits."
+            }
+          ]
+        },
+        {
+          "method_id": "TRT-NO3-RO-01",
+          "method_name": "Reverse Osmosis Membrane Separation (Nitrate Rejection)",
+          "parameter_name": "Nitrate",
+          "db_column": "Nitrate",
+          "applicable_unit": "mg/L as NO3",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Nitrate exceeds BIS/WHO limits, especially when co-occurring with elevated TDS, chloride, or fluoride.",
+            "source_notes": "Preferred over ion exchange when raw water also carries high sulfate or dissolved salinity."
+          },
+          "purpose": "Physically reject dissolved nitrate ions alongside dissolved salts through a semi-permeable RO membrane.",
+          "required_pretreatment": [
+            "Turbidity (< 1 NTU / SDI control), iron/manganese removal, scale evaluation, and activated carbon dechlorination for polyamide membranes."
+          ],
+          "process_steps": [
+            "Pretreat raw water to remove suspended solids, hardness scale potential, iron/manganese, and oxidizing free chlorine.",
+            "Pump conditioned water across high-rejection polyamide reverse osmosis membrane elements.",
+            "Separate low-nitrate permeate from concentrated nitrate/salt reject stream.",
+            "Remineralize or adjust pH/alkalinity of the low-mineral permeate to prevent pipe corrosion.",
+            "Monitor permeate nitrate and conductivity, and manage reject concentrate disposal safely."
+          ],
+          "treatment_limitations": [
+            "Generates continuous brine/reject water stream (water recovery loss in water-scarce regions).",
+            "Requires reliable power, membrane anti-fouling maintenance, and environmental brine disposal.",
+            "Permeate can be aggressive/corrosive if not remineralized."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory Nitrate, Nitrite, pH, and TDS testing on stabilized product water.",
+            "Microbial disinfection check after post-treatment storage."
+          ],
+          "operational_and_safety_considerations": [
+            "Never blend raw high-nitrate bypass water past limits; verify reject brine does not contaminate local aquifers."
+          ],
+          "reference_ids": [
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-CPHEEO-1999-CH10"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-NO3-RO-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Pretreat raw water to remove suspended solids, hardness scale potential, iron/manganese, and oxidizing free chlorine.",
+              "concise_text": "Pretreat to remove suspended solids, hardness, iron, and free chlorine."
+            },
+            {
+              "step_id": "TRT-NO3-RO-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Pump conditioned water across high-rejection polyamide reverse osmosis membrane elements.",
+              "concise_text": "Pass conditioned feedwater through high-rejection RO membranes."
+            },
+            {
+              "step_id": "TRT-NO3-RO-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Separate low-nitrate permeate from concentrated nitrate/salt reject stream.",
+              "concise_text": "Separate low-nitrate permeate from concentrated reject brine."
+            },
+            {
+              "step_id": "TRT-NO3-RO-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Remineralize or adjust pH/alkalinity of the low-mineral permeate to prevent pipe corrosion.",
+              "concise_text": "Remineralize or stabilize permeate pH and alkalinity to prevent corrosion."
+            },
+            {
+              "step_id": "TRT-NO3-RO-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Monitor permeate nitrate and conductivity, and manage reject concentrate disposal safely.",
+              "concise_text": "Verify permeate nitrate/TDS compliance and manage reject disposal safely."
+            }
+          ]
+        }
+      ]
+    },
+    "Chloride": {
+      "parameter_name": "Chloride",
+      "db_column": "Chloride",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-CL-RO-01",
+          "method_name": "Reverse Osmosis Desalination or Controlled Low-Salinity Blending",
+          "parameter_name": "Chloride",
+          "db_column": "Chloride",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Chloride exceeds BIS 250 mg/L acceptable or 1000 mg/L permissible limit (provisional under assumed mg/L unit).",
+            "source_notes": "Between 250 and 1000 mg/L, evaluate source blending or alternate low-salinity source first; above 1000 mg/L, membrane desalination is needed for potable supply."
+          },
+          "purpose": "Reduce dissolved chloride ions to prevent salty taste, corrosion of metallic plumbing/reinforcement, and palatability rejection.",
+          "required_pretreatment": [
+            "Confirmatory chloride, TDS, hardness, iron, turbidity, and fouling-index profiling; investigate feasibility of safe alternate source before installing capital-intensive desalination."
+          ],
+          "process_steps": [
+            "Confirm chloride concentration and co-occurring TDS; evaluate blending with an approved low-chloride water source where available.",
+            "Pre-filter raw water through multimedia filtration, scale-control conditioning, and cartridge microfiltration.",
+            "Operate reverse osmosis membrane trains to separate potable low-chloride permeate from saline reject brine.",
+            "Post-condition permeate pH and alkalinity (or controlled remineralization) to stabilize pipe compatibility.",
+            "Manage saline reject concentrate through permitted evaporation, marine, or ZLD pathways."
+          ],
+          "treatment_limitations": [
+            "Conventional alum coagulation, sand filtration, activated carbon, and boiling cannot remove dissolved chloride.",
+            "High energy demand, membrane scaling risk, and concentrated saline brine disposal limit rural/small-plant feasibility."
+          ],
+          "post_treatment_verification": [
+            "Lab Chloride (< 250 mg/L desirable), TDS, pH, and Langelier Saturation Index checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Prevent untreated brackish reject from recharging adjacent drinking-water wells; use corrosion-resistant piping (HDPE/PVC/SS)."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-CL-RO-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Confirm chloride concentration and co-occurring TDS; evaluate blending with an approved low-chloride water source where available.",
+              "concise_text": "Confirm chloride/TDS and evaluate blending with a low-chloride source."
+            },
+            {
+              "step_id": "TRT-CL-RO-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Pre-filter raw water through multimedia filtration, scale-control conditioning, and cartridge microfiltration.",
+              "concise_text": "Pre-filter suspended solids and condition feedwater against membrane scaling."
+            },
+            {
+              "step_id": "TRT-CL-RO-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Operate reverse osmosis membrane trains to separate potable low-chloride permeate from saline reject brine.",
+              "concise_text": "Operate RO membranes to separate low-chloride permeate from brine reject."
+            },
+            {
+              "step_id": "TRT-CL-RO-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Post-condition permeate pH and alkalinity (or controlled remineralization) to stabilize pipe compatibility.",
+              "concise_text": "Remineralize or adjust permeate pH/alkalinity for pipe stability."
+            },
+            {
+              "step_id": "TRT-CL-RO-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Manage saline reject concentrate through permitted evaporation, marine, or ZLD pathways.",
+              "concise_text": "Dispose of saline reject concentrate via permitted evaporation or ZLD."
+            }
+          ]
+        }
+      ]
+    },
+    "Lead": {
+      "parameter_name": "Lead",
+      "db_column": "Lead",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-PB-CORR-01",
+          "method_name": "Corrosion Control (pH/Alkalinity Stabilization, Orthophosphate Inhibitors & Service-Line Replacement)",
+          "parameter_name": "Lead",
+          "db_column": "Lead",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Lead exceeds BIS/WHO strict cap (0.01 mg/L, provisional under assumed unit), or corrosive pH (< 7.0) threatens distribution leaching.",
+            "source_notes": "WHO emphasizes corrosion control and plumbing replacement when lead originates from service lines, solder, or brass fittings."
+          },
+          "purpose": "Minimize dissolution and leaching of toxic lead from metallic service lines and household plumbing into distributed potable water.",
+          "required_pretreatment": [
+            "Compare raw-water intake vs point-of-use tap samples to distinguish geogenic/industrial source lead from plumbing corrosion."
+          ],
+          "process_steps": [
+            "Audit source intake and distribution taps to isolate whether lead stems from raw water or pipe corrosion.",
+            "Adjust pH and alkalinity to form an insoluble passivating film inside distribution mains.",
+            "Apply approved corrosion inhibitors (such as food-grade orthophosphates) if compatible with water chemistry and discharge rules.",
+            "Prioritize phased physical replacement of lead service lines, solder joints, and leaded brass fixtures.",
+            "Distribute certified point-of-use filters as an immediate interim barrier until tap lead tests below 0.01 mg/L."
+          ],
+          "treatment_limitations": [
+            "Corrosion control alone will NOT remove dissolved lead already present in contaminated raw surface or groundwater.",
+            "Phosphate inhibitors require strict monitoring to avoid downstream wastewater nutrient issues or scale instability."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory ICP-MS / AAS Lead measurement (< 0.01 mg/L) at both treatment outlet and stagnant household taps."
+          ],
+          "operational_and_safety_considerations": [
+            "Strict public health priority: protect infants, children, and pregnant women immediately via alternative safe supply; boiling does NOT remove lead and concentrates it."
+          ],
+          "reference_ids": [
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-PB-CORR-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Audit source intake and distribution taps to isolate whether lead stems from raw water or pipe corrosion.",
+              "concise_text": "Sample intake and consumer taps to distinguish source vs. pipe-leached lead."
+            },
+            {
+              "step_id": "TRT-PB-CORR-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Adjust pH and alkalinity to form an insoluble passivating film inside distribution mains.",
+              "concise_text": "Stabilize pH and alkalinity to passivate distribution pipes."
+            },
+            {
+              "step_id": "TRT-PB-CORR-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Apply approved corrosion inhibitors (such as food-grade orthophosphates) if compatible with water chemistry and discharge rules.",
+              "concise_text": "Dose approved corrosion inhibitor (e.g., orthophosphate) if chemistry permits."
+            },
+            {
+              "step_id": "TRT-PB-CORR-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Prioritize phased physical replacement of lead service lines, solder joints, and leaded brass fixtures.",
+              "concise_text": "Prioritize physical replacement of lead service lines, solder, and brass fittings."
+            },
+            {
+              "step_id": "TRT-PB-CORR-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Distribute certified point-of-use filters as an immediate interim barrier until tap lead tests below 0.01 mg/L.",
+              "concise_text": "Deploy certified point-of-use filters until verified tap lead is < 0.01 mg/L."
+            }
+          ]
+        },
+        {
+          "method_id": "TRT-PB-ADRO-02",
+          "method_name": "Heavy-Metal Adsorption, Cation Exchange, or Reverse Osmosis",
+          "parameter_name": "Lead",
+          "db_column": "Lead",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Confirmed source-water dissolved or particulate Lead exceeding 0.01 mg/L.",
+            "source_notes": "Applies when contamination originates directly in raw lake or groundwater rather than plumbing."
+          },
+          "purpose": "Capture or reject raw-water dissolved and colloidal lead prior to public supply.",
+          "required_pretreatment": [
+            "Turbidity/suspended solids filtration and pH/iron conditioning to avoid fouling adsorption media or RO membranes."
+          ],
+          "process_steps": [
+            "Confirm dissolved vs particulate lead fractions via 0.45-micron filtered and unfiltered laboratory digestion.",
+            "Clarify and filter water to capture particulate lead bound to suspended sediment or iron/manganese oxides.",
+            "Pass clarified stream through lead-selective adsorptive media, cation exchange resin, or reverse osmosis membranes.",
+            "Stabilize post-treatment pH and alkalinity so effluent does not re-leach distribution metals.",
+            "Manage spent heavy-metal media, regeneration brine, or RO reject as regulated hazardous/industrial waste."
+          ],
+          "treatment_limitations": [
+            "Requires periodic media replacement or membrane integrity testing; breakthrough poses immediate cumulative toxicity hazard.",
+            "Spent adsorbent media and RO concentrate contain concentrated lead and must not enter local soil or drains."
+          ],
+          "post_treatment_verification": [
+            "Mandatory outlet Lead confirmation (< 0.01 mg/L) before potable release."
+          ],
+          "operational_and_safety_considerations": [
+            "Do not authorize potable use until accredited lab confirmation passes below 0.01 mg/L; handle spent lead-loaded media with hazardous-waste safeguards."
+          ],
+          "reference_ids": [
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-PB-ADRO-02-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Confirm dissolved vs particulate lead fractions via 0.45-micron filtered and unfiltered laboratory digestion.",
+              "concise_text": "Test dissolved vs. particulate lead via filtered and unfiltered lab digestion."
+            },
+            {
+              "step_id": "TRT-PB-ADRO-02-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Clarify and filter water to capture particulate lead bound to suspended sediment or iron/manganese oxides.",
+              "concise_text": "Clarify and filter particulate lead bound to sediment or iron/manganese."
+            },
+            {
+              "step_id": "TRT-PB-ADRO-02-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Pass clarified stream through lead-selective adsorptive media, cation exchange resin, or reverse osmosis membranes.",
+              "concise_text": "Remove dissolved lead via lead-selective media, cation exchange, or RO."
+            },
+            {
+              "step_id": "TRT-PB-ADRO-02-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Stabilize post-treatment pH and alkalinity so effluent does not re-leach distribution metals.",
+              "concise_text": "Stabilize treated pH and alkalinity so downstream pipes do not re-leach metals."
+            },
+            {
+              "step_id": "TRT-PB-ADRO-02-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Manage spent heavy-metal media, regeneration brine, or RO reject as regulated hazardous/industrial waste.",
+              "concise_text": "Manage spent media, brine, or RO reject as regulated hazardous waste."
+            }
+          ]
+        }
+      ]
+    },
+    "Zinc": {
+      "parameter_name": "Zinc",
+      "db_column": "Zinc",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-ZN-CORR-01",
+          "method_name": "Galvanized Plumbing Corrosion Control & Cation Exchange / RO Polishing",
+          "parameter_name": "Zinc",
+          "db_column": "Zinc",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Zinc exceeds BIS 5 mg/L acceptable or 15 mg/L permissible limit (provisional under assumed mg/L unit).",
+            "source_notes": "Often correlates with aggressive low-pH water corroding galvanized iron (GI) pipes or industrial effluent intrusion."
+          },
+          "purpose": "Reduce elevated zinc causing astringent taste and boiling opalescence by controlling pipe corrosion or removing dissolved Zn2+ from raw sources.",
+          "required_pretreatment": [
+            "Check source intake vs GI pipe stagnation samples, plus co-occurring Lead/Cadmium/Iron checks because galvanized coatings may contain trace impurities."
+          ],
+          "process_steps": [
+            "Test source water separately from galvanized plumbing tap samples to identify whether zinc comes from pipe corrosion or raw inflow.",
+            "Stabilize pH and alkalinity if acidic water is dissolving zinc from GI distribution lines.",
+            "For source-water contamination, apply lime softening/precipitation or pass pre-filtered water through cation exchange or reverse osmosis.",
+            "Screen treated water for co-contaminants (such as cadmium or lead) commonly associated with industrial zinc discharges.",
+            "Verify effluent zinc concentration and maintain balanced non-corrosive distribution water."
+          ],
+          "treatment_limitations": [
+            "Standard aeration or chlorination does not remove dissolved zinc.",
+            "Cation exchange resins become exhausted quickly if raw hardness (calcium/magnesium) is very high."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory Zinc (< 5.0 mg/L desirable), Lead, and pH checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Investigate nearby industrial discharges when high zinc appears in raw lake or groundwater sources."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-ZN-CORR-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Test source water separately from galvanized plumbing tap samples to identify whether zinc comes from pipe corrosion or raw inflow.",
+              "concise_text": "Compare source and tap samples to identify GI pipe corrosion vs. raw inflow."
+            },
+            {
+              "step_id": "TRT-ZN-CORR-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Stabilize pH and alkalinity if acidic water is dissolving zinc from GI distribution lines.",
+              "concise_text": "Stabilize pH and alkalinity to stop acidic leaching from galvanized pipes."
+            },
+            {
+              "step_id": "TRT-ZN-CORR-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "For source-water contamination, apply lime softening/precipitation or pass pre-filtered water through cation exchange or reverse osmosis.",
+              "concise_text": "For source zinc, apply lime precipitation, cation exchange, or RO."
+            },
+            {
+              "step_id": "TRT-ZN-CORR-01-S4",
+              "order": 4,
+              "mandatory": false,
+              "text": "Screen treated water for co-contaminants (such as cadmium or lead) commonly associated with industrial zinc discharges.",
+              "concise_text": "Screen for industrial co-contaminants such as lead and cadmium."
+            },
+            {
+              "step_id": "TRT-ZN-CORR-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Verify effluent zinc concentration and maintain balanced non-corrosive distribution water.",
+              "concise_text": "Verify outlet zinc compliance and maintain non-corrosive water chemistry."
+            }
+          ]
+        }
+      ]
+    },
+    "Color": {
+      "parameter_name": "Color",
+      "db_column": "Color",
+      "applicable_unit": null,
+      "unit_verification_status": "unverified_excluded",
+      "trigger_policy": "advisory_reference_only_excluded_from_auto_trigger",
+      "methods": [
+        {
+          "method_id": "TRT-COL-COAGAC-01",
+          "method_name": "Coagulation-Filtration and Activated Carbon Adsorption (General Color Reference)",
+          "parameter_name": "Color",
+          "db_column": "Color",
+          "applicable_unit": null,
+          "unit_verification_status": "unverified_excluded",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Reference-only entry. Must NOT be auto-triggered from dataset integer 0-4 Color codes until quantitative Hazen / Pt-Co true color is measured.",
+            "source_notes": "Lake water color typically stems from humic/fulvic organics or algae; groundwater color often reflects iron/manganese."
+          },
+          "purpose": "Remove colloidal and dissolved organic chromophores or metallic colorants and minimize disinfection by-product (THM/HAA) precursors.",
+          "required_pretreatment": [
+            "Quantitative true-color laboratory testing (Hazen / Pt-Co units via IS 3025 / BIS IS 10500) after 0.45-micron filtration, plus iron/manganese and DOC check."
+          ],
+          "process_steps": [
+            "Measure quantitative true color (Hazen / Pt-Co) and separate suspended color from dissolved organic or metallic color.",
+            "Apply oxidation and filtration first if color is driven by iron or manganese precipitation.",
+            "Perform enhanced coagulation, flocculation, sedimentation, and media filtration for colloidal and natural organic color.",
+            "Polish residual dissolved organic color using Powdered or Granular Activated Carbon (PAC/GAC) adsorption.",
+            "Verify finished true color against BIS limits before chlorination to curb trihalomethane formation."
+          ],
+          "treatment_limitations": [
+            "Dataset 0-4 integer codes cannot establish true Hazen compliance or justify treatment dosing without lab re-testing.",
+            "Chlorinating highly colored organic water before color/NOM removal produces regulated disinfection by-products (DBPs)."
+          ],
+          "post_treatment_verification": [
+            "Quantitative true color (<= 5 Hazen acceptable / <= 15 Hazen permissible under BIS IS 10500) and turbidity checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Remove organic color precursors prior to primary chlorine disinfection to satisfy WHO DBP control guidance."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH8",
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-COL-COAGAC-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Measure quantitative true color (Hazen / Pt-Co) and separate suspended color from dissolved organic or metallic color.",
+              "concise_text": "Measure lab true color (Hazen) to separate suspended vs. dissolved color."
+            },
+            {
+              "step_id": "TRT-COL-COAGAC-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Apply oxidation and filtration first if color is driven by iron or manganese precipitation.",
+              "concise_text": "Oxidize and filter first if color originates from iron or manganese."
+            },
+            {
+              "step_id": "TRT-COL-COAGAC-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Perform enhanced coagulation, flocculation, sedimentation, and media filtration for colloidal and natural organic color.",
+              "concise_text": "Apply coagulation, flocculation, sedimentation, and media filtration."
+            },
+            {
+              "step_id": "TRT-COL-COAGAC-01-S4",
+              "order": 4,
+              "mandatory": false,
+              "text": "Polish residual dissolved organic color using Powdered or Granular Activated Carbon (PAC/GAC) adsorption.",
+              "concise_text": "Polish residual organic color with PAC or GAC adsorption."
+            },
+            {
+              "step_id": "TRT-COL-COAGAC-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Verify finished true color against BIS limits before chlorination to curb trihalomethane formation.",
+              "concise_text": "Verify true color compliance prior to chlorination to limit DBPs."
+            }
+          ]
+        }
+      ]
+    },
+    "Turbidity": {
+      "parameter_name": "Turbidity",
+      "db_column": "Turbidity",
+      "applicable_unit": "NTU",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-TURB-CONV-01",
+          "method_name": "Coagulation, Flocculation, Sedimentation and Media Filtration",
+          "parameter_name": "Turbidity",
+          "db_column": "Turbidity",
+          "applicable_unit": "NTU",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Turbidity exceeds BIS 1.0 NTU acceptable (or WHO <1 NTU disinfection target) or 5.0 NTU permissible limit (provisional under assumed NTU unit).",
+            "source_notes": "Especially essential for turbid lake/surface water prior to chlorination, UV, activated alumina, or RO."
+          },
+          "purpose": "Remove suspended clay, silt, algae, and particulate matter that shield microorganisms from disinfectants and foul downstream media/membranes.",
+          "required_pretreatment": [
+            "Laboratory nephelometric turbidity measurement, raw pH/alkalinity check, and jar testing to determine appropriate coagulant suitability (without assuming fixed chemical doses)."
+          ],
+          "process_steps": [
+            "Confirm nephelometric turbidity (NTU) and run jar tests to verify optimal coagulation pH and coagulant type (such as alum or PACl).",
+            "Rapid-mix coagulant into raw water in a flash mixer to destabilize suspended colloids.",
+            "Gently flocculate water so micro-flocs aggregate into settleable solids, followed by clarification/sedimentation.",
+            "Pass clarified supernatant through rapid sand or dual-media gravity/pressure filters (or slow sand filtration for suitable low-turbidity supplies).",
+            "Monitor filter effluent turbidity (< 1 NTU operational goal) prior to disinfection and backwash filters cleanly when head-loss rises."
+          ],
+          "treatment_limitations": [
+            "Rapid sand filtration without coagulation fails to capture fine colloidal particles.",
+            "Turbidity removal alone does not eliminate dissolved ions (fluoride, nitrate, chloride, TDS) and is only a physical barrier prior to chemical disinfection."
+          ],
+          "post_treatment_verification": [
+            "Benchtop or online nephelometric Turbidity (< 1.0 NTU target for effective chlorination; <= 1.0 NTU BIS acceptable limit)."
+          ],
+          "operational_and_safety_considerations": [
+            "Dewater and dispose of clarifier/backwash sludge appropriately; never skip turbidity clarification before chlorination or UV disinfection."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH8",
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-TURB-CONV-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Confirm nephelometric turbidity (NTU) and run jar tests to verify optimal coagulation pH and coagulant type (such as alum or PACl).",
+              "concise_text": "Confirm turbidity (NTU) and run jar tests to set coagulation conditions."
+            },
+            {
+              "step_id": "TRT-TURB-CONV-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Rapid-mix coagulant into raw water in a flash mixer to destabilize suspended colloids.",
+              "concise_text": "Rapid-mix coagulant into raw water to destabilize suspended colloids."
+            },
+            {
+              "step_id": "TRT-TURB-CONV-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Gently flocculate water so micro-flocs aggregate into settleable solids, followed by clarification/sedimentation.",
+              "concise_text": "Flocculate and clarify suspended solids in sedimentation basins."
+            },
+            {
+              "step_id": "TRT-TURB-CONV-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Pass clarified supernatant through rapid sand or dual-media gravity/pressure filters (or slow sand filtration for suitable low-turbidity supplies).",
+              "concise_text": "Filter clarified water through rapid sand, dual-media, or slow sand beds."
+            },
+            {
+              "step_id": "TRT-TURB-CONV-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Monitor filter effluent turbidity (< 1 NTU operational goal) prior to disinfection and backwash filters cleanly when head-loss rises.",
+              "concise_text": "Verify filtrate turbidity < 1 NTU before disinfection and backwash safely."
+            }
+          ]
+        }
+      ]
+    },
+    "Fluoride": {
+      "parameter_name": "Fluoride",
+      "db_column": "Fluoride",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-F-AA-01",
+          "method_name": "Activated Alumina Adsorption",
+          "parameter_name": "Fluoride",
+          "db_column": "Fluoride",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Fluoride exceeds BIS 1.0 mg/L acceptable or 1.5 mg/L permissible / WHO 1.5 mg/L limit (provisional under assumed mg/L unit) with moderate TDS.",
+            "source_notes": "Widely deployed for community groundwater defluoridation when raw pH can be conditioned toward 5.5-6.5 and TDS does not separately require RO."
+          },
+          "purpose": "Adsorb dissolved fluoride ions selectively onto porous granular activated alumina to prevent dental and skeletal fluorosis.",
+          "required_pretreatment": [
+            "Confirmatory fluoride and alkalinity testing, turbidity/iron removal to prevent bed clogging, and pH adjustment if raw water is alkaline (> 7.5)."
+          ],
+          "process_steps": [
+            "Confirm raw fluoride, pH, alkalinity, and TDS; clarify water to remove excess turbidity or iron beforehand.",
+            "Condition incoming water pH toward the optimal mildly acidic range (typically pH 5.5-6.5) for higher adsorption capacity.",
+            "Pass water downward through a column packed with granular activated alumina media at controlled bed contact rate.",
+            "Monitor treated outlet fluoride periodically to detect media breakthrough before 1.0 mg/L is exceeded.",
+            "Regenerate saturated media safely offline using dilute caustic soda wash followed by acid neutralization and thorough rinsing."
+          ],
+          "treatment_limitations": [
+            "Adsorption capacity drops sharply at alkaline pH (> 7.5) or when bicarbonate alkalinity/competing anions are high.",
+            "Chemical regeneration requires trained operators and generates concentrated fluoride-rich caustic/acid waste requiring safe disposal.",
+            "Media dissolution can add trace residual aluminum if pH is mismanaged."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory outlet Fluoride (< 1.0 mg/L target), pH (6.5-8.5), and residual Aluminum check."
+          ],
+          "operational_and_safety_considerations": [
+            "Handle regeneration alkali/acid safely with PPE; never discharge spent high-fluoride regenerant near domestic wells or crops."
+          ],
+          "reference_ids": [
+            "REF-CGWB-NEERI-DEFLUO",
+            "REF-CPHEEO-1999-CH10",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-F-AA-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Confirm raw fluoride, pH, alkalinity, and TDS; clarify water to remove excess turbidity or iron beforehand.",
+              "concise_text": "Confirm lab fluoride, pH, alkalinity, and TDS; pre-filter turbidity or iron."
+            },
+            {
+              "step_id": "TRT-F-AA-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Condition incoming water pH toward the optimal mildly acidic range (typically pH 5.5-6.5) for higher adsorption capacity.",
+              "concise_text": "Condition inlet pH to 5.5-6.5 for optimal alumina adsorption capacity."
+            },
+            {
+              "step_id": "TRT-F-AA-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Pass water downward through a column packed with granular activated alumina media at controlled bed contact rate.",
+              "concise_text": "Pass water through granular activated alumina media columns."
+            },
+            {
+              "step_id": "TRT-F-AA-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Monitor treated outlet fluoride periodically to detect media breakthrough before 1.0 mg/L is exceeded.",
+              "concise_text": "Monitor outlet fluoride closely to detect media breakthrough before 1.0 mg/L."
+            },
+            {
+              "step_id": "TRT-F-AA-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Regenerate saturated media safely offline using dilute caustic soda wash followed by acid neutralization and thorough rinsing.",
+              "concise_text": "Regenerate saturated media safely offline and dispose waste under permits."
+            }
+          ]
+        },
+        {
+          "method_id": "TRT-F-NALG-02",
+          "method_name": "Nalgonda Technique (Alum Coagulation, Lime Conditioning, Sedimentation and Filtration)",
+          "parameter_name": "Fluoride",
+          "db_column": "Fluoride",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Community or household defluoridation where raw water fluoride and alkalinity profiles suit alum coagulation (provisional under assumed mg/L unit).",
+            "source_notes": "Indigenous Indian method developed by NEERI for community fill-and-draw or domestic buckets in fluoride-endemic belts."
+          },
+          "purpose": "Co-precipitate and adsorb fluoride onto aluminum hydroxide flocs formed by alum and lime dosing prior to settling and sand filtration.",
+          "required_pretreatment": [
+            "Mandatory laboratory titration of raw fluoride and total alkalinity prior to dosing (do not use fixed alum/lime weights without testing raw water chemistry)."
+          ],
+          "process_steps": [
+            "Test raw fluoride and alkalinity to establish site-specific alum and lime requirements via jar testing.",
+            "Add calculated lime (for alkalinity/pH balance) and alum coagulant (plus disinfection agent where integrated) under rapid mixing.",
+            "Flocculate gently so aluminum hydroxide flocs bind dissolved fluoride ions.",
+            "Allow quiescent sedimentation so dense fluoride-laden sludge settles completely to the tank bottom.",
+            "Draw off and sand-filter clear supernatant, safely dispose of fluoride-aluminum sludge, and verify outlet fluoride and aluminum."
+          ],
+          "treatment_limitations": [
+            "Can increase treated-water sulfate and TDS substantially at high raw-water fluoride levels.",
+            "Generates bulky aluminum-fluoride chemical sludge requiring proper drying and containment.",
+            "Risk of excess residual aluminum if alum dosing or pH control is poorly supervised."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory outlet Fluoride (< 1.0 mg/L), Aluminum, Sulfate, TDS, and pH checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Never estimate alum dosages blindly; isolate chemical sludge away from potable aquifers and edible crops."
+          ],
+          "reference_ids": [
+            "REF-CGWB-NEERI-DEFLUO",
+            "REF-CPHEEO-1999-CH10",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-F-NALG-02-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Test raw fluoride and alkalinity to establish site-specific alum and lime requirements via jar testing.",
+              "concise_text": "Test raw fluoride and alkalinity via jar testing to size alum/lime needs."
+            },
+            {
+              "step_id": "TRT-F-NALG-02-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Add calculated lime (for alkalinity/pH balance) and alum coagulant (plus disinfection agent where integrated) under rapid mixing.",
+              "concise_text": "Add lime and alum coagulant under rapid mixing, then flocculate gently."
+            },
+            {
+              "step_id": "TRT-F-NALG-02-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Flocculate gently so aluminum hydroxide flocs bind dissolved fluoride ions.",
+              "concise_text": "Allow quiescent settling of fluoride-aluminum flocs in the reaction tank."
+            },
+            {
+              "step_id": "TRT-F-NALG-02-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Allow quiescent sedimentation so dense fluoride-laden sludge settles completely to the tank bottom.",
+              "concise_text": "Draw off and sand-filter clear supernatant for community supply."
+            },
+            {
+              "step_id": "TRT-F-NALG-02-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Draw off and sand-filter clear supernatant, safely dispose of fluoride-aluminum sludge, and verify outlet fluoride and aluminum.",
+              "concise_text": "Verify outlet fluoride and residual aluminum; dispose fluoride sludge safely."
+            }
+          ]
+        },
+        {
+          "method_id": "TRT-F-RO-03",
+          "method_name": "Reverse Osmosis Membrane Defluoridation",
+          "parameter_name": "Fluoride",
+          "db_column": "Fluoride",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "High Fluoride (> 1.5 mg/L) co-occurring with elevated TDS, Chloride, Nitrate, or Sulfate where single-contaminant adsorption is less practical.",
+            "source_notes": "Useful for community RO kiosks when feedwater fouling and reject handling are engineered."
+          },
+          "purpose": "Physically reject fluoride alongside dissolved minerals without daily chemical regeneration cycles.",
+          "required_pretreatment": [
+            "Sediment/turbidity removal (< 1 NTU), iron/manganese removal, scale assessment, and dechlorination."
+          ],
+          "process_steps": [
+            "Clarify and pre-filter raw water and condition against membrane scaling or oxidant damage.",
+            "Pump pretreated feedwater through high-rejection reverse osmosis membranes.",
+            "Collect low-fluoride permeate while routing high-fluoride reject concentrate separately.",
+            "Remineralize or stabilize permeate pH/alkalinity so water is neither corrosive nor excessively demineralized.",
+            "Verify product water fluoride/TDS and safely manage concentrated fluoride reject stream."
+          ],
+          "treatment_limitations": [
+            "High capital/energy requirement, water wastage into reject brine, and concentrated fluoride brine disposal challenges."
+          ],
+          "post_treatment_verification": [
+            "Permeate Fluoride (< 1.0 mg/L), pH (6.5-8.5), TDS, and microbial safety checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Secure fluoride-rich reject concentrate from infiltrating surrounding wells or farmland."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-F-RO-03-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Clarify and pre-filter raw water and condition against membrane scaling or oxidant damage.",
+              "concise_text": "Pre-filter suspended solids and condition feedwater against membrane scaling."
+            },
+            {
+              "step_id": "TRT-F-RO-03-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Pump pretreated feedwater through high-rejection reverse osmosis membranes.",
+              "concise_text": "Pump pretreated water through high-rejection reverse osmosis membranes."
+            },
+            {
+              "step_id": "TRT-F-RO-03-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Collect low-fluoride permeate while routing high-fluoride reject concentrate separately.",
+              "concise_text": "Separate low-fluoride permeate from high-fluoride concentrate reject."
+            },
+            {
+              "step_id": "TRT-F-RO-03-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Remineralize or stabilize permeate pH/alkalinity so water is neither corrosive nor excessively demineralized.",
+              "concise_text": "Remineralize or stabilize permeate pH and alkalinity against corrosion."
+            },
+            {
+              "step_id": "TRT-F-RO-03-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Verify product water fluoride/TDS and safely manage concentrated fluoride reject stream.",
+              "concise_text": "Verify outlet fluoride/TDS compliance and manage concentrate disposal safely."
+            }
+          ]
+        }
+      ]
+    },
+    "Copper": {
+      "parameter_name": "Copper",
+      "db_column": "Copper",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-CU-CORR-01",
+          "method_name": "Corrosion Control (pH/Alkalinity Adjustment) or Cation Exchange / RO for Source Copper",
+          "parameter_name": "Copper",
+          "db_column": "Copper",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Copper exceeds BIS 0.05 mg/L acceptable (staining/taste), BIS 1.5 mg/L permissible, or WHO 2.0 mg/L health cap (provisional under assumed unit).",
+            "source_notes": "Distinguish aggressive plumbing leaching (most common cause of copper spikes) from raw-water copper contamination."
+          },
+          "purpose": "Prevent metallic plumbing corrosion or remove dissolved copper from raw sources to eliminate staining and acute gastrointestinal risk above permissible limits.",
+          "required_pretreatment": [
+            "Source vs tap stagnation sampling plus pH, alkalinity, and hardness profiling."
+          ],
+          "process_steps": [
+            "Determine via paired sampling whether copper comes from distribution/household brass-copper corrosion or raw source water.",
+            "If plumbing corrosion is the driver, stabilize pH and carbonate alkalinity (or apply approved corrosion inhibitors) to passivate pipes.",
+            "If raw source water exceeds 1.5 mg/L, apply lime precipitation/clarification or pass pre-filtered water through cation exchange or reverse osmosis.",
+            "Verify treated effluent pH and copper prior to supply, and advise flushing stagnant morning taps where plumbing corrosion persists.",
+            "Dispose of exhausted cation-exchange regenerant or membrane reject in accordance with metal-discharge rules."
+          ],
+          "treatment_limitations": [
+            "Stabilizing pH stops copper leaching in pipes but does not extract copper already dissolved in source water.",
+            "Conventional boiling concentrates rather than removes copper."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory Copper (< 0.05 mg/L aesthetic goal; strictly < 1.5 mg/L BIS permissible) and pH check."
+          ],
+          "operational_and_safety_considerations": [
+            "Values above 1.5 mg/L BIS permissible (or 2.0 mg/L WHO) pose acute gastrointestinal risk and require corrective action before potable consumption."
+          ],
+          "reference_ids": [
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-CU-CORR-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Determine via paired sampling whether copper comes from distribution/household brass-copper corrosion or raw source water.",
+              "concise_text": "Use paired sampling to check if copper stems from pipe corrosion or raw source."
+            },
+            {
+              "step_id": "TRT-CU-CORR-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "If plumbing corrosion is the driver, stabilize pH and carbonate alkalinity (or apply approved corrosion inhibitors) to passivate pipes.",
+              "concise_text": "If plumbing corrosion, stabilize pH and carbonate alkalinity to passivate pipes."
+            },
+            {
+              "step_id": "TRT-CU-CORR-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "If raw source water exceeds 1.5 mg/L, apply lime precipitation/clarification or pass pre-filtered water through cation exchange or reverse osmosis.",
+              "concise_text": "If raw source exceeds 1.5 mg/L, apply lime clarification, cation exchange, or RO."
+            },
+            {
+              "step_id": "TRT-CU-CORR-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Verify treated effluent pH and copper prior to supply, and advise flushing stagnant morning taps where plumbing corrosion persists.",
+              "concise_text": "Verify outlet copper (< 0.05 mg/L target) and pH; advise flushing stagnant taps."
+            },
+            {
+              "step_id": "TRT-CU-CORR-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Dispose of exhausted cation-exchange regenerant or membrane reject in accordance with metal-discharge rules.",
+              "concise_text": "Dispose of spent regenerant or RO reject under metal-discharge rules."
+            }
+          ]
+        }
+      ]
+    },
+    "Odor": {
+      "parameter_name": "Odor",
+      "db_column": "Odor",
+      "applicable_unit": null,
+      "unit_verification_status": "unverified_excluded",
+      "trigger_policy": "advisory_reference_only_excluded_from_auto_trigger",
+      "methods": [
+        {
+          "method_id": "TRT-ODOR-AC-01",
+          "method_name": "Aeration and Activated Carbon Adsorption (General Taste & Odor Reference)",
+          "parameter_name": "Odor",
+          "db_column": "Odor",
+          "applicable_unit": null,
+          "unit_verification_status": "unverified_excluded",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Reference-only entry. Must NOT auto-trigger treatment from unverified numeric Odor dataset values without qualitative Agreeable/Objectionable and root-cause lab inspection.",
+            "source_notes": "Lake water odors often stem from seasonal algal metabolites (geosmin/MIB); groundwater odors often stem from dissolved H2S gas."
+          },
+          "purpose": "Strip volatile odor gases (e.g., hydrogen sulfide) and adsorb organic taste-and-odor compounds to achieve agreeable drinking-water acceptability.",
+          "required_pretreatment": [
+            "BIS IS 3025 sensory Agreeable/Objectionable screening, chemical identification of odor source (H2S vs algal metabolites vs industrial solvents), and clarification."
+          ],
+          "process_steps": [
+            "Investigate odor origin qualitatively (volatile H2S/gases vs organic/algal vs industrial chemical contamination).",
+            "Use cascade or diffused aeration to vent volatile odor gases such as hydrogen sulfide where present.",
+            "Apply controlled pre-oxidation or coagulation-filtration if particulate organics/algae contribute.",
+            "Adsorb persistent trace taste-and-odor compounds using Powdered Activated Carbon (PAC) or Granular Activated Carbon (GAC) contactors.",
+            "Confirm sensory acceptability and check that carbon beds do not harbor bacterial regrowth prior to final disinfection."
+          ],
+          "treatment_limitations": [
+            "Unverified dataset Odor values cannot quantify threshold odor number (TON) or establish whether odor stems from harmless minerals or toxic VOCs.",
+            "Spent GAC filters require scheduled replacement/reactivation to avoid microbial sloughing and compound breakthrough."
+          ],
+          "post_treatment_verification": [
+            "BIS IS 10500 qualitative Odor ('Agreeable') panel check and microbial verification downstream of carbon beds."
+          ],
+          "operational_and_safety_considerations": [
+            "Investigate industrial/sewage contamination immediately if sudden chemical/solvent odors occur."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH8",
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-ODOR-AC-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Investigate odor origin qualitatively (volatile H2S/gases vs organic/algal vs industrial chemical contamination).",
+              "concise_text": "Investigate odor origin qualitatively (volatile gases, algae, or industrial waste)."
+            },
+            {
+              "step_id": "TRT-ODOR-AC-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Use cascade or diffused aeration to vent volatile odor gases such as hydrogen sulfide where present.",
+              "concise_text": "Aerate water to strip volatile odor gases such as hydrogen sulfide."
+            },
+            {
+              "step_id": "TRT-ODOR-AC-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Apply controlled pre-oxidation or coagulation-filtration if particulate organics/algae contribute.",
+              "concise_text": "Apply pre-oxidation or coagulation-filtration if algae/organics contribute."
+            },
+            {
+              "step_id": "TRT-ODOR-AC-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Adsorb persistent trace taste-and-odor compounds using Powdered Activated Carbon (PAC) or Granular Activated Carbon (GAC) contactors.",
+              "concise_text": "Adsorb persistent taste-and-odor compounds using PAC or GAC contactors."
+            },
+            {
+              "step_id": "TRT-ODOR-AC-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Confirm sensory acceptability and check that carbon beds do not harbor bacterial regrowth prior to final disinfection.",
+              "concise_text": "Verify sensory acceptability and prevent bacterial regrowth prior to disinfection."
+            }
+          ]
+        }
+      ]
+    },
+    "Sulfate": {
+      "parameter_name": "Sulfate",
+      "db_column": "Sulfate",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-SO4-ROIX-01",
+          "method_name": "Reverse Osmosis / Nanofiltration or Anion Exchange (with Blending Assessment)",
+          "parameter_name": "Sulfate",
+          "db_column": "Sulfate",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Sulfate exceeds BIS 200 mg/L acceptable or 400 mg/L permissible limit (provisional under assumed mg/L unit).",
+            "source_notes": "Consider whether magnesium/TDS are also elevated (laxative and taste risk above 400 mg/L) and verify non-potable IS 456 concrete sulfate limit (400 mg/L)."
+          },
+          "purpose": "Reduce excessive dissolved sulfate to prevent unpleasant taste, laxative gastrointestinal effects in sensitive consumers, and concrete/pipe sulfate attack.",
+          "required_pretreatment": [
+            "Confirmatory sulfate, magnesium, calcium, TDS, and barium/calcium-sulfate scaling potential assessment."
+          ],
+          "process_steps": [
+            "Verify sulfate concentration alongside calcium, magnesium, and TDS; assess blending with a low-sulfate source if moderately elevated (200-400 mg/L).",
+            "Pre-filter suspended solids and add membrane scale-control conditioning to prevent gypsum (CaSO4) scaling.",
+            "Treat water via nanofiltration/reverse osmosis (or strong-base anion exchange for lower-TDS supplies).",
+            "Stabilize product water pH and mineral balance to avoid pipe corrosion.",
+            "Manage concentrated sulfate brine reject safely without contaminating soils or surface drains."
+          ],
+          "treatment_limitations": [
+            "Conventional coagulation (alum actually adds sulfate!) and boiling do NOT remove sulfate.",
+            "Calcium sulfate scaling on RO membranes requires careful recovery-rate limits and antiscalant conditioning."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory Sulfate (< 200 mg/L desirable, < 400 mg/L permissible), TDS, and pH checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Avoid aluminum sulfate (alum) coagulants where raw water sulfate is already near or above BIS permissible limits."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-SO4-ROIX-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Verify sulfate concentration alongside calcium, magnesium, and TDS; assess blending with a low-sulfate source if moderately elevated (200-400 mg/L).",
+              "concise_text": "Confirm sulfate/hardness/TDS and evaluate blending with a low-sulfate source."
+            },
+            {
+              "step_id": "TRT-SO4-ROIX-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Pre-filter suspended solids and add membrane scale-control conditioning to prevent gypsum (CaSO4) scaling.",
+              "concise_text": "Pre-filter solids and apply scale control to prevent gypsum membrane fouling."
+            },
+            {
+              "step_id": "TRT-SO4-ROIX-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Treat water via nanofiltration/reverse osmosis (or strong-base anion exchange for lower-TDS supplies).",
+              "concise_text": "Treat water via nanofiltration, RO, or strong-base anion exchange."
+            },
+            {
+              "step_id": "TRT-SO4-ROIX-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Stabilize product water pH and mineral balance to avoid pipe corrosion.",
+              "concise_text": "Stabilize treated pH and mineral balance to avoid pipeline corrosion."
+            },
+            {
+              "step_id": "TRT-SO4-ROIX-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Manage concentrated sulfate brine reject safely without contaminating soils or surface drains.",
+              "concise_text": "Manage concentrated sulfate brine reject without contaminating soils or drains."
+            }
+          ]
+        }
+      ]
+    },
+    "Conductivity": {
+      "parameter_name": "Conductivity",
+      "db_column": "Conductivity",
+      "applicable_unit": "uS/cm",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-EC-DESALT-01",
+          "method_name": "Total Dissolved Solids / Salinity Reduction (Reverse Osmosis or Demineralization)",
+          "parameter_name": "Conductivity",
+          "db_column": "Conductivity",
+          "applicable_unit": "uS/cm",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Conductivity exceeds CPCB Class E non-potable ceiling (2250 uS/cm) or correlates with high TDS (> 500/2000 mg/L), provisional under assumed uS/cm unit.",
+            "source_notes": "Conductivity is an aggregate measure of dissolved ionic salinity rather than an individual toxicant."
+          },
+          "purpose": "Lower bulk dissolved ion concentration when excessive salinity impairs palatability, agricultural crop root uptake, cooling-tower cycles, or industrial use.",
+          "required_pretreatment": [
+            "Speciated ionic profile (Chloride, Sulfate, Sodium, Calcium, Magnesium, Bicarbonate, Silica, TDS) and turbidity/iron pretreatment."
+          ],
+          "process_steps": [
+            "Characterize major cations and anions driving electrical conductivity rather than treating EC blindly.",
+            "Clarify suspended matter, iron/manganese, and hardness/scaling risks upstream.",
+            "Apply reverse osmosis desalination or two-bed/mixed-bed ion exchange demineralization tailored to target end-use salinity.",
+            "Blend permeate or adjust mineral balance to match potable or specific industrial target conductivity.",
+            "Dispose of saline regenerant or RO reject under environmental discharge regulations."
+          ],
+          "treatment_limitations": [
+            "Conductivity reduction does not automatically tell whether unmeasured toxic ions (e.g., Arsenic, Boron) or pathogens remain unless verified explicitly.",
+            "High energy/water rejection for high-EC brackish sources."
+          ],
+          "post_treatment_verification": [
+            "Conductivity, TDS, pH, and application-specific ionic balance verification."
+          ],
+          "operational_and_safety_considerations": [
+            "Do not discharge concentrated desalination reject into agricultural soils or fresh aquifers."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-EC-DESALT-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Characterize major cations and anions driving electrical conductivity rather than treating EC blindly.",
+              "concise_text": "Characterize major ions driving conductivity before selecting desalination."
+            },
+            {
+              "step_id": "TRT-EC-DESALT-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Clarify suspended matter, iron/manganese, and hardness/scaling risks upstream.",
+              "concise_text": "Clarify suspended solids, iron/manganese, and scaling precursors upstream."
+            },
+            {
+              "step_id": "TRT-EC-DESALT-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Apply reverse osmosis desalination or two-bed/mixed-bed ion exchange demineralization tailored to target end-use salinity.",
+              "concise_text": "Apply RO desalination or ion-exchange demineralization for target salinity."
+            },
+            {
+              "step_id": "TRT-EC-DESALT-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Blend permeate or adjust mineral balance to match potable or specific industrial target conductivity.",
+              "concise_text": "Blend or stabilize permeate mineral balance to prevent pipe corrosion."
+            },
+            {
+              "step_id": "TRT-EC-DESALT-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Dispose of saline regenerant or RO reject under environmental discharge regulations.",
+              "concise_text": "Dispose of saline regenerant or RO reject under discharge regulations."
+            }
+          ]
+        }
+      ]
+    },
+    "Chlorine": {
+      "parameter_name": "Chlorine",
+      "db_column": "Chlorine",
+      "applicable_unit": null,
+      "unit_verification_status": "unverified_excluded",
+      "trigger_policy": "advisory_reference_only_excluded_from_auto_trigger",
+      "methods": [
+        {
+          "method_id": "TRT-CL2-GAC-01",
+          "method_name": "Activated Carbon Dechlorination / Disinfection Residual Verification (General Chlorine Reference)",
+          "parameter_name": "Chlorine",
+          "db_column": "Chlorine",
+          "applicable_unit": null,
+          "unit_verification_status": "unverified_excluded",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Reference-only entry. Must NOT auto-trigger dechlorination from dataset Chlorine numbers until chemical form (free residual vs total chlorine) and mg/L unit are verified.",
+            "source_notes": "Municipal drinking water requires 0.2-0.5 mg/L free residual chlorine for microbial protection; dechlorination applies ONLY if verified excess (> 5 mg/L WHO taste/health ceiling) or upstream RO membrane protection exists."
+          },
+          "purpose": "Measure and manage chlorine properly: preserve protective residual disinfection in potable distribution while protecting polyamide RO membranes or mitigating verified over-chlorination taste/DBP risks.",
+          "required_pretreatment": [
+            "Mandatory field DPD colorimetric verification distinguishing Free Residual Chlorine (mg/L) from Combined/Total Chlorine and raw Chlorination history."
+          ],
+          "process_steps": [
+            "Conduct field DPD testing to verify actual Free and Total Chlorine concentration (mg/L) before altering any chlorination regime.",
+            "If free residual at potable delivery/consumer points is below the BIS distribution target (0.2 mg/L minimum; WHO point-of-use storage target 0.2-0.5 mg/L), optimize pre-filtration and chlorine-demand dosing rather than dechlorinating.",
+            "Only if verified excess chlorine causes sensory issues (> 5 mg/L) or enters polyamide RO membranes, pass water through Granular Activated Carbon (GAC).",
+            "Maintain downstream disinfection barrier if carbon dechlorinates the bulk supply.",
+            "Verify final post-contact/distribution residual target (0.2-0.5 mg/L free residual chlorine for point-of-use protection; this is an effluent verification residual target, not a chemical dosing rate) and absence of coliforms."
+          ],
+          "treatment_limitations": [
+            "Blindly removing chlorine based on unverified dataset numbers creates severe acute waterborne pathogen outbreaks.",
+            "Excess chlorine reacts with natural organic matter (NOM) to form trihalomethanes; remove NOM before chlorination rather than simply stripping chlorine afterward."
+          ],
+          "post_treatment_verification": [
+            "DPD Free Residual Chlorine verification at potable consumer/delivery tap (0.2 mg/L BIS minimum / 0.2-0.5 mg/L WHO distribution target; verification target only, not chemical dose) and Total/Fecal Coliform verification."
+          ],
+          "operational_and_safety_considerations": [
+            "Never turn off or strip municipal disinfection without verified alternative microbial barriers and microbiological testing."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH9",
+            "REF-WHO-GDWQ-2022-CH5-6",
+            "REF-WHO-GDWQ-2022-CH12"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-CL2-GAC-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Conduct field DPD testing to verify actual Free and Total Chlorine concentration (mg/L) before altering any chlorination regime.",
+              "concise_text": "Measure field DPD Free and Total Chlorine before changing chlorination."
+            },
+            {
+              "step_id": "TRT-CL2-GAC-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "If free residual at potable delivery/consumer points is below the BIS distribution target (0.2 mg/L minimum; WHO point-of-use storage target 0.2-0.5 mg/L), optimize pre-filtration and chlorine-demand dosing rather than dechlorinating.",
+              "concise_text": "If residual is low (< 0.2 mg/L), optimize pre-filtration and chlorine-demand dosing."
+            },
+            {
+              "step_id": "TRT-CL2-GAC-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Only if verified excess chlorine causes sensory issues (> 5 mg/L) or enters polyamide RO membranes, pass water through Granular Activated Carbon (GAC).",
+              "concise_text": "Only if excess chlorine > 5 mg/L or upstream of RO, pass through GAC."
+            },
+            {
+              "step_id": "TRT-CL2-GAC-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Maintain downstream disinfection barrier if carbon dechlorinates the bulk supply.",
+              "concise_text": "Maintain downstream disinfection barrier if carbon dechlorinates bulk flow."
+            },
+            {
+              "step_id": "TRT-CL2-GAC-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Verify final post-contact/distribution residual target (0.2-0.5 mg/L free residual chlorine for point-of-use protection; this is an effluent verification residual target, not a chemical dosing rate) and absence of coliforms.",
+              "concise_text": "Verify distribution FRC target (0.2-0.5 mg/L) and absence of coliforms."
+            }
+          ]
+        }
+      ]
+    },
+    "Manganese": {
+      "parameter_name": "Manganese",
+      "db_column": "Manganese",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-MN-OXFILT-01",
+          "method_name": "Chemical Oxidation and Catalytic Media Filtration",
+          "parameter_name": "Manganese",
+          "db_column": "Manganese",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample Manganese exceeds WHO 2nd Addendum provisional health guideline (0.08 mg/L), BIS acceptable (0.1 mg/L), or BIS permissible (0.3 mg/L), provisional under assumed mg/L unit.",
+            "source_notes": "Dissolved Mn2+ oxidizes much more slowly by atmospheric air alone than Iron (Fe2+), especially below pH 8.5, making chemical oxidation or catalytic greensand/pyrolusite filtration critical."
+          },
+          "purpose": "Oxidize dissolved Mn2+ into insoluble MnO2 particulates and filter them out to prevent neurotoxic exposure risk and black/brown staining.",
+          "required_pretreatment": [
+            "Speciate dissolved vs particulate Mn, verify co-occurring Iron, dissolved organics, and pH; adjust pH or add oxidation contact before filtration."
+          ],
+          "process_steps": [
+            "Measure dissolved vs particulate manganese, iron, organics, and pH in the laboratory.",
+            "Remove iron first if present at high levels or provide controlled chemical oxidation (e.g., potassium permanganate, chlorine/chlorine dioxide, or ozone at appropriate pH).",
+            "Allow reaction detention for insoluble manganese dioxide formation.",
+            "Filter oxidized precipitates through catalytic manganese-dioxide-coated sand/greensand or dual-media filters.",
+            "Backwash filter media on schedule, dispose of Mn-rich backwash solids safely, and confirm outlet Mn below 0.08 mg/L."
+          ],
+          "treatment_limitations": [
+            "Simple tray aeration alone is usually ineffective for dissolved manganese unless pH is raised significantly or catalytic media/chemical oxidants are used.",
+            "Over-dosing potassium permanganate turns finished water pink/purple and risks secondary exceedance."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory outlet Manganese (<= 0.08 mg/L WHO health benchmark; <= 0.1 mg/L BIS acceptable), Iron, and Turbidity checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Store and dose chemical oxidants under CPHEEO safety protocols; avoid oxidant/organic mixing that creates DBPs."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH12",
+            "REF-CGWB-NEERI-DEFLUO",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-MN-OXFILT-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Measure dissolved vs particulate manganese, iron, organics, and pH in the laboratory.",
+              "concise_text": "Confirm lab dissolved/particulate manganese, iron, organics, and pH."
+            },
+            {
+              "step_id": "TRT-MN-OXFILT-01-S2",
+              "order": 2,
+              "mandatory": true,
+              "text": "Remove iron first if present at high levels or provide controlled chemical oxidation (e.g., potassium permanganate, chlorine/chlorine dioxide, or ozone at appropriate pH).",
+              "concise_text": "Remove high iron first or apply controlled oxidation at suitable pH."
+            },
+            {
+              "step_id": "TRT-MN-OXFILT-01-S3",
+              "order": 3,
+              "mandatory": false,
+              "text": "Allow reaction detention for insoluble manganese dioxide formation.",
+              "concise_text": "Provide reaction detention for insoluble manganese dioxide formation."
+            },
+            {
+              "step_id": "TRT-MN-OXFILT-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Filter oxidized precipitates through catalytic manganese-dioxide-coated sand/greensand or dual-media filters.",
+              "concise_text": "Filter through catalytic manganese-dioxide greensand or dual-media beds."
+            },
+            {
+              "step_id": "TRT-MN-OXFILT-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Backwash filter media on schedule, dispose of Mn-rich backwash solids safely, and confirm outlet Mn below 0.08 mg/L.",
+              "concise_text": "Backwash media safely, manage Mn solids, and verify outlet Mn < 0.08 mg/L."
+            }
+          ]
+        }
+      ]
+    },
+    "Total Dissolved Solids": {
+      "parameter_name": "Total Dissolved Solids",
+      "db_column": "Total_Dissolved_Solids",
+      "applicable_unit": "mg/L",
+      "unit_verification_status": "assumed",
+      "trigger_policy": "provisional_assumed_limit_violation",
+      "methods": [
+        {
+          "method_id": "TRT-TDS-RO-01",
+          "method_name": "Reverse Osmosis Membrane Desalination with Pretreatment and Stabilization",
+          "parameter_name": "Total Dissolved Solids",
+          "db_column": "Total_Dissolved_Solids",
+          "applicable_unit": "mg/L",
+          "unit_verification_status": "assumed",
+          "applicable_conditions": {
+            "source_types": [
+              "Ground",
+              "Lake"
+            ],
+            "trigger_requirement": "Sample TDS exceeds BIS 500 mg/L acceptable or 2000 mg/L permissible limit (provisional under assumed mg/L unit).",
+            "source_notes": "For mildly elevated TDS (500-2000 mg/L) with no toxic violations, evaluate palatability and low-TDS blending before deploying capital-intensive RO."
+          },
+          "purpose": "Remove excess dissolved inorganic salts to restore potable palatability, prevent household/industrial scaling, and co-remove dissolved ions.",
+          "required_pretreatment": [
+            "Full ionic analysis (hardness, alkalinity, silica, iron, manganese, sulfate, chloride), turbidity clarification (< 1 NTU / low SDI), and dechlorination."
+          ],
+          "process_steps": [
+            "Evaluate major dissolved ions and assess whether blending with an approved low-TDS source can meet targets without desalination.",
+            "Install pretreatment: clarification/media filtration, iron-manganese control, scale-control conditioning, and activated carbon if chlorinated.",
+            "Pressurize pretreated water across semi-permeable reverse osmosis membranes to separate low-TDS permeate from mineral reject.",
+            "Remineralize or stabilize permeate pH and alkalinity to prevent distribution pipe corrosion and flat taste.",
+            "Monitor finished TDS, pH, and microbes, and dispose of reject brine under environmental controls."
+          ],
+          "treatment_limitations": [
+            "High energy cost, continuous reject-water volume (problematic in drought-prone areas), and membrane fouling if pretreatment fails.",
+            "Very low-TDS unstabilized permeate is corrosive toward metallic plumbing and lacks beneficial minerals."
+          ],
+          "post_treatment_verification": [
+            "Confirmatory TDS (typically within BIS <= 500 mg/L desirable after stabilization), pH (6.5-8.5), and microbiological safety checks."
+          ],
+          "operational_and_safety_considerations": [
+            "Dispose of saline reject safely away from drinking-water borewells and fertile farmland."
+          ],
+          "reference_ids": [
+            "REF-CPHEEO-1999-CH10",
+            "REF-WHO-GDWQ-2022-CH8",
+            "REF-BIS-IS10500-2012"
+          ],
+          "process_step_records": [
+            {
+              "step_id": "TRT-TDS-RO-01-S1",
+              "order": 1,
+              "mandatory": true,
+              "text": "Evaluate major dissolved ions and assess whether blending with an approved low-TDS source can meet targets without desalination.",
+              "concise_text": "Profile major dissolved ions and assess blending with a low-TDS source."
+            },
+            {
+              "step_id": "TRT-TDS-RO-01-S2",
+              "order": 2,
+              "mandatory": false,
+              "text": "Install pretreatment: clarification/media filtration, iron-manganese control, scale-control conditioning, and activated carbon if chlorinated.",
+              "concise_text": "Install pretreatment: media filtration, iron control, antiscalant, and carbon."
+            },
+            {
+              "step_id": "TRT-TDS-RO-01-S3",
+              "order": 3,
+              "mandatory": true,
+              "text": "Pressurize pretreated water across semi-permeable reverse osmosis membranes to separate low-TDS permeate from mineral reject.",
+              "concise_text": "Operate RO membranes to separate low-TDS permeate from mineral reject."
+            },
+            {
+              "step_id": "TRT-TDS-RO-01-S4",
+              "order": 4,
+              "mandatory": true,
+              "text": "Remineralize or stabilize permeate pH and alkalinity to prevent distribution pipe corrosion and flat taste.",
+              "concise_text": "Remineralize or stabilize permeate pH and alkalinity against corrosion."
+            },
+            {
+              "step_id": "TRT-TDS-RO-01-S5",
+              "order": 5,
+              "mandatory": true,
+              "text": "Monitor finished TDS, pH, and microbes, and dispose of reject brine under environmental controls.",
+              "concise_text": "Verify outlet TDS, pH, and microbes; dispose brine under environmental rules."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "safe_water_preparation_protocols": [
+    {
+      "protocol_id": "PREP-SAFE-BASE-01",
+      "protocol_name": "Baseline Safe-Mode Screening (No Unnecessary Treatment Assumption)",
+      "applicable_conditions": "Applies when ML Safe probability >= 0.75 AND no serious or potentially serious drinking-water violation override is active.",
+      "purpose": "Avoid prescribing unnecessary, energy-intensive chemical or membrane treatments (such as RO) when assessed physicochemical parameters already fall within potable bounds, while still preventing false potability claims.",
+      "process_steps": [
+        "Verify that ML Safe probability (>= 75%) is treated strictly as a statistical screening signal, never as standalone certification of drinkability.",
+        "Confirm absence of verified or potentially serious chemical violations across BIS IS 10500 and WHO health guidelines.",
+        "Avoid recommending costly desalination or heavy chemical coagulation where turbidity and dissolved minerals already satisfy acceptable limits.",
+        "Highlight any mild aesthetic/acceptable-only exceedances separately from health overrides.",
+        "Route the water directly through mandatory microbial, trace-chemical, and disinfection verification before municipal release."
+      ],
+      "limitations": [
+        "16 physicochemical parameters cannot verify pathogen freedom or unmeasured toxins (e.g., Arsenic, Pesticides, Coliforms)."
+      ],
+      "verification_requirements": [
+        "Full BIS IS 10500 physical, chemical, and bacteriological release testing before public potable supply."
+      ],
+      "reference_ids": [
+        "REF-BIS-IS10500-2012",
+        "REF-WHO-GDWQ-2022-CH5-6"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-BASE-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Verify that ML Safe probability (>= 75%) is treated strictly as a statistical screening signal, never as standalone certification of drinkability.",
+          "concise_text": "Treat ML Safe status as screening only, never as standalone drinkability proof."
+        },
+        {
+          "step_id": "PREP-SAFE-BASE-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Confirm absence of verified or potentially serious chemical violations across BIS IS 10500 and WHO health guidelines.",
+          "concise_text": "Confirm no serious chemical violations under BIS IS 10500 or WHO limits."
+        },
+        {
+          "step_id": "PREP-SAFE-BASE-01-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Avoid recommending costly desalination or heavy chemical coagulation where turbidity and dissolved minerals already satisfy acceptable limits.",
+          "concise_text": "Avoid unnecessary desalination or heavy treatment when quality meets limits."
+        },
+        {
+          "step_id": "PREP-SAFE-BASE-01-S4",
+          "order": 4,
+          "mandatory": false,
+          "text": "Highlight any mild aesthetic/acceptable-only exceedances separately from health overrides.",
+          "concise_text": "Track minor aesthetic exceedances separately from health overrides."
+        },
+        {
+          "step_id": "PREP-SAFE-BASE-01-S5",
+          "order": 5,
+          "mandatory": true,
+          "text": "Route the water directly through mandatory microbial, trace-chemical, and disinfection verification before municipal release.",
+          "concise_text": "Complete disinfection and microbial/toxic lab testing before public supply."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PREP-SAFE-FILT-01",
+      "protocol_name": "Clarification / Polishing Filtration Pre-Check",
+      "applicable_conditions": "All potable-candidate surface water (Lake) supplies and any groundwater showing particulate turbidity near or above 1 NTU.",
+      "purpose": "Ensure physical barrier clarity (< 1 NTU target) so suspended particulates never shield bacteria or viruses during disinfection.",
+      "process_steps": [
+        "Verify nephelometric turbidity directly prior to disinfection (< 1.0 NTU target under BIS acceptable and WHO operational guidance).",
+        "Maintain slow/rapid sand or cartridge barrier filtration for Lake/surface sources even when bulk chemical quality appears Safe.",
+        "Inspect media filter integrity and backwash schedules to avoid turbidity spikes."
+      ],
+      "limitations": [
+        "Filtration removes particulates and reduces protozoan cysts/helminth eggs when properly operated, but cannot replace chemical disinfection for viruses and bacteria."
+      ],
+      "verification_requirements": [
+        "Pre-disinfection and post-filtration turbidity (< 1.0 NTU) verification."
+      ],
+      "reference_ids": [
+        "REF-CPHEEO-1999-CH8",
+        "REF-WHO-GDWQ-2022-CH5-6",
+        "REF-BIS-IS10500-2012"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-FILT-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Verify nephelometric turbidity directly prior to disinfection (< 1.0 NTU target under BIS acceptable and WHO operational guidance).",
+          "concise_text": "Verify turbidity < 1.0 NTU directly prior to disinfection."
+        },
+        {
+          "step_id": "PREP-SAFE-FILT-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Maintain slow/rapid sand or cartridge barrier filtration for Lake/surface sources even when bulk chemical quality appears Safe.",
+          "concise_text": "Operate sand or cartridge filtration for Lake/surface supplies."
+        },
+        {
+          "step_id": "PREP-SAFE-FILT-01-S3",
+          "order": 3,
+          "mandatory": true,
+          "text": "Inspect media filter integrity and backwash schedules to avoid turbidity spikes.",
+          "concise_text": "Inspect filter integrity and backwash schedules to prevent turbidity spikes."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PREP-SAFE-DISINF-01",
+      "protocol_name": "Controlled Disinfection & Free Residual Chlorine Verification",
+      "applicable_conditions": "Required final barrier prior to municipal distribution or community storage; do not prescribe fixed chlorine dosages without chlorine-demand testing.",
+      "purpose": "Inactivate pathogenic bacteria and viruses and maintain a protective Free Residual Chlorine (FRC) buffer during piped distribution.",
+      "process_steps": [
+        "Confirm pre-disinfection pH (ideally <= 8.0 for optimal free chlorine efficacy) and turbidity (< 1.0 NTU).",
+        "Perform laboratory/jar chlorine-demand testing to determine site-specific dosing rather than using assumed generic doses or confusing target residual with applied dose.",
+        "Provide adequate disinfectant contact detention in a baffled clear-water reservoir before consumer tap takeoff.",
+        "Verify post-contact DPD Free Residual Chlorine in the potable distribution network (BIS minimum 0.2 mg/L at delivery; WHO 0.2-0.5 mg/L at point-of-use/household storage) strictly as a residual compliance target rather than a chemical feed dose."
+      ],
+      "limitations": [
+        "Chlorine effectiveness decreases significantly above pH 8.0 and in turbid water; standard free chlorine is less effective against chlorine-resistant protozoan oocysts (e.g., Cryptosporidium) without prior filtration."
+      ],
+      "verification_requirements": [
+        "DPD Free Residual Chlorine verification at distribution/point-of-use outlets (0.2 mg/L BIS min / 0.2-0.5 mg/L WHO potable storage context; target residual only, NOT a dosing rate) and post-disinfection coliform testing."
+      ],
+      "reference_ids": [
+        "REF-CPHEEO-1999-CH9",
+        "REF-WHO-GDWQ-2022-CH5-6",
+        "REF-BIS-IS10500-2012",
+        "REF-MOHUA-DFT-2023"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-DISINF-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Confirm pre-disinfection pH (ideally <= 8.0 for optimal free chlorine efficacy) and turbidity (< 1.0 NTU).",
+          "concise_text": "Confirm pre-disinfection pH (ideally <= 8.0) and turbidity (< 1.0 NTU)."
+        },
+        {
+          "step_id": "PREP-SAFE-DISINF-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Perform laboratory/jar chlorine-demand testing to determine site-specific dosing rather than using assumed generic doses or confusing target residual with applied dose.",
+          "concise_text": "Run chlorine-demand jar testing to set site-specific disinfection dosing."
+        },
+        {
+          "step_id": "PREP-SAFE-DISINF-01-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Provide adequate disinfectant contact detention in a baffled clear-water reservoir before consumer tap takeoff.",
+          "concise_text": "Maintain baffled clear-water contact detention before tap distribution."
+        },
+        {
+          "step_id": "PREP-SAFE-DISINF-01-S4",
+          "order": 4,
+          "mandatory": true,
+          "text": "Verify post-contact DPD Free Residual Chlorine in the potable distribution network (BIS minimum 0.2 mg/L at delivery; WHO 0.2-0.5 mg/L at point-of-use/household storage) strictly as a residual compliance target rather than a chemical feed dose.",
+          "concise_text": "Verify Free Residual Chlorine (0.2 mg/L min BIS; 0.2-0.5 mg/L point-of-use target)."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PREP-SAFE-REM-01",
+      "protocol_name": "Mild Residual Aesthetic / Operational Exceedance Management",
+      "applicable_conditions": "Applies when ML category is Safe (no serious/no-relaxation health override) yet one or more parameters exceed BIS acceptable aesthetic thresholds within permissible limits.",
+      "purpose": "Acknowledge minor taste, staining, or operational advisories accurately without exaggerating them into emergency contamination.",
+      "process_steps": [
+        "List each remaining acceptable-level parameter exceedance transparently alongside its assumed measurement unit status.",
+        "Prioritize low-burden plumbing/aesthetic checks (e.g., flushing stagnant taps for minor copper/zinc, monitoring palatability for moderate TDS/sulfate/chloride).",
+        "Confirm via NABL laboratory testing whether minor acceptable exceedances reflect sustained raw-water conditions before adding polishing units."
+      ],
+      "limitations": [
+        "Aesthetic compliance still requires complete absence of pathogens and toxic metals not in the 16-parameter dataset."
+      ],
+      "verification_requirements": [
+        "Confirmatory BIS parameter check for flagged minor indicators."
+      ],
+      "reference_ids": [
+        "REF-BIS-IS10500-2012",
+        "REF-WHO-GDWQ-2022-CH8"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-REM-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "List each remaining acceptable-level parameter exceedance transparently alongside its assumed measurement unit status.",
+          "concise_text": "Monitor flagged minor aesthetic exceedances under assumed units."
+        },
+        {
+          "step_id": "PREP-SAFE-REM-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Prioritize low-burden plumbing/aesthetic checks (e.g., flushing stagnant taps for minor copper/zinc, monitoring palatability for moderate TDS/sulfate/chloride).",
+          "concise_text": "Use low-burden checks (tap flushing for minor metals; taste/TDS tracking)."
+        },
+        {
+          "step_id": "PREP-SAFE-REM-01-S3",
+          "order": 3,
+          "mandatory": true,
+          "text": "Confirm via NABL laboratory testing whether minor acceptable exceedances reflect sustained raw-water conditions before adding polishing units.",
+          "concise_text": "Confirm via NABL lab testing before adding polishing treatment units."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PREP-SAFE-MICRO-01",
+      "protocol_name": "Microbiological & Unmeasured Toxic-Chemical Compliance Testing",
+      "applicable_conditions": "Mandatory for ALL Safe-mode samples prior to declaring water fit for human consumption.",
+      "purpose": "Bridge dataset blind spots (absence of pathogens and toxic trace elements) before municipal water certification.",
+      "process_steps": [
+        "Test representative outlet and network samples for Total Coliforms, Thermotolerant Coliforms, and E. coli (must be 0 MPN or CFU per 100 mL).",
+        "Screen regional unmeasured chemical hazards under BIS IS 10500 (such as Arsenic, Cadmium, Chromium, Mercury, Cyanide, Boron, and Pesticides).",
+        "Confirm quantitative True Color (Hazen) and qualitative Odor (Agreeable) using BIS IS 3025 laboratory methods.",
+        "Audit source catchment protection (wellhead sanitary seal or lake watershed buffer) against agricultural/sewage intrusion."
+      ],
+      "limitations": [
+        "Cannot be waived regardless of how high ML Safe probability is (even > 95%)."
+      ],
+      "verification_requirements": [
+        "Zero detectable E. coli / Thermotolerant Coliforms per 100 mL and clear toxic-metal laboratory certificate."
+      ],
+      "reference_ids": [
+        "REF-BIS-IS10500-2012",
+        "REF-WHO-GDWQ-2022-CH5-6"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-MICRO-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Test representative outlet and network samples for Total Coliforms, Thermotolerant Coliforms, and E. coli (must be 0 MPN or CFU per 100 mL).",
+          "concise_text": "Test outlet and network samples for Total Coliforms and E. coli (0 per 100 mL)."
+        },
+        {
+          "step_id": "PREP-SAFE-MICRO-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Screen regional unmeasured chemical hazards under BIS IS 10500 (such as Arsenic, Cadmium, Chromium, Mercury, Cyanide, Boron, and Pesticides).",
+          "concise_text": "Screen unmeasured BIS toxic hazards (Arsenic, Cadmium, Chromium, Mercury, Pesticides)."
+        },
+        {
+          "step_id": "PREP-SAFE-MICRO-01-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Confirm quantitative True Color (Hazen) and qualitative Odor (Agreeable) using BIS IS 3025 laboratory methods.",
+          "concise_text": "Verify lab True Color (Hazen) and Odor using BIS IS 3025 methods."
+        },
+        {
+          "step_id": "PREP-SAFE-MICRO-01-S4",
+          "order": 4,
+          "mandatory": true,
+          "text": "Audit source catchment protection (wellhead sanitary seal or lake watershed buffer) against agricultural/sewage intrusion.",
+          "concise_text": "Maintain sanitary wellhead seals or lake watershed protection buffers."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PREP-SAFE-STOR-01",
+      "protocol_name": "Safe Storage, Distribution Integrity & Recontamination Prevention",
+      "applicable_conditions": "All treated municipal service reservoirs, water tankers, and household/institutional point-of-use storage.",
+      "purpose": "Prevent post-treatment microbial recontamination between plant outlet and consumer ingestion.",
+      "process_steps": [
+        "Clean and disinfect overhead/ground storage reservoirs (ESRs/GSRs) and water tankers on a regular schedule.",
+        "Maintain positive network pressure and prevent cross-connections or sewer infiltration near water lines.",
+        "Promote narrow-mouthed covered household storage vessels fitted with taps or spigots rather than open wide-mouth containers dipped by hand.",
+        "Monitor free residual chlorine periodically at tail-end consumer taps to catch residual decay early."
+      ],
+      "limitations": [
+        "Even compliant treated water becomes unsafe rapidly if stored in uncovered containers or unmaintained tanks."
+      ],
+      "verification_requirements": [
+        "Periodic tail-end distribution DPD Free Residual Chlorine check (0.2-0.5 mg/L potable storage protection target; not a chemical dose) and household/reservoir sanitary inspection."
+      ],
+      "reference_ids": [
+        "REF-WHO-GDWQ-2022-CH5-6",
+        "REF-MOHUA-DFT-2023",
+        "REF-CPHEEO-1999-CH10"
+      ],
+      "process_step_records": [
+        {
+          "step_id": "PREP-SAFE-STOR-01-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Clean and disinfect overhead/ground storage reservoirs (ESRs/GSRs) and water tankers on a regular schedule.",
+          "concise_text": "Clean and disinfect service reservoirs (ESRs/GSRs) and tankers regularly."
+        },
+        {
+          "step_id": "PREP-SAFE-STOR-01-S2",
+          "order": 2,
+          "mandatory": true,
+          "text": "Maintain positive network pressure and prevent cross-connections or sewer infiltration near water lines.",
+          "concise_text": "Maintain positive line pressure to prevent cross-connections and infiltration."
+        },
+        {
+          "step_id": "PREP-SAFE-STOR-01-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Promote narrow-mouthed covered household storage vessels fitted with taps or spigots rather than open wide-mouth containers dipped by hand.",
+          "concise_text": "Use covered, tapped storage containers rather than open dipped vessels."
+        },
+        {
+          "step_id": "PREP-SAFE-STOR-01-S4",
+          "order": 4,
+          "mandatory": true,
+          "text": "Monitor free residual chlorine periodically at tail-end consumer taps to catch residual decay early.",
+          "concise_text": "Verify tail-end tap free residual chlorine to catch residual decay early."
+        }
+      ]
+    }
+  ]
+}

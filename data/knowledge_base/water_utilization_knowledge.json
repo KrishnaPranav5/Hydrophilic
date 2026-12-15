@@ -1,0 +1,497 @@
+{
+  "knowledge_base_version": "2026-12-stage4-utilization-v2",
+  "standards_dependency_version": "2026-12-stage2-v1",
+  "governance_principles": {
+    "standards_truth_source": "data/knowledge_base/water_quality_standards.json",
+    "critical_water_rule": "Critical water (ML Safe probability < 0.40) must NOT be automatically declared suitable for industrial or any non-potable use without application-specific threshold screening, pretreatment verification, and laboratory confirmation.",
+    "cpcb_class_e_caveat": "CPCB Class E compliance evaluates only pH, EC, SAR, and Boron baseline criteria; meeting Class E pH/EC in our 16-parameter dataset does NOT certify suitability for every irrigation, industrial cooling, or process system.",
+    "construction_tds_rule": "Total Dissolved Solids (TDS) must NEVER be treated as equivalent to IS 3025 Total Inorganic Solids under IS 456:2000 Clause 5.4; separate laboratory inorganic solids, organic solids, and suspended matter tests are mandatory.",
+    "insufficient_info_rule": "Whenever missing laboratory parameters prevent verified suitability or no viable unconditioned application exists, return explicit insufficient-information and specialist-assessment requirements."
+  },
+  "references": {
+    "REF-CPCB-CLASSE-IS2296": {
+      "reference_id": "REF-CPCB-CLASSE-IS2296",
+      "title": "CPCB Water Quality Criteria (Designated Best Use Class E) and IS:2296 Inland Surface Water Tolerance Limits",
+      "organization": "Central Pollution Control Board (CPCB) / Bureau of Indian Standards (BIS)",
+      "edition_or_year": "Statutory Criteria / IS:2296",
+      "section_or_chapter": "Class E: Irrigation, Industrial Cooling and Controlled Waste Disposal",
+      "source_url": "https://cpcb.nic.in/",
+      "applicable_context": "Baseline non-potable pH (6.0-8.5), Electrical Conductivity (<= 2250 uS/cm), SAR (<= 26), and Boron (<= 2.0 mg/L) screening",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Numeric Class E baseline criteria verified and maintained in water_quality_standards.json."
+    },
+    "REF-IS456-2000-CL54": {
+      "reference_id": "REF-IS456-2000-CL54",
+      "title": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice (Clause 5.4 Water)",
+      "organization": "Bureau of Indian Standards (BIS)",
+      "edition_or_year": "2000 (Reaffirmed)",
+      "section_or_chapter": "Clause 5.4 & Table 1 (Permissible Limits for Solids in Concrete Mixing/Curing Water)",
+      "source_url": null,
+      "applicable_context": "Concrete mixing and curing limits: pH >= 6.0, RCC/PCC chloride caps, sulfate cap, and IS 3025 inorganic/organic/suspended solids verification",
+      "verification_status": "citation_verified_full_text_paywalled",
+      "notes": "Full BIS PDF is portal-gated; quantitative pH, Chloride, Sulfate, and IS 3025 test caps verified in Stage 2 water_quality_standards.json."
+    },
+    "REF-IS3025-SOLIDS": {
+      "reference_id": "REF-IS3025-SOLIDS",
+      "title": "IS 3025 (Methods of Sampling and Test for Water and Wastewater) — Solids, Acidity, and Alkalinity Testing",
+      "organization": "Bureau of Indian Standards (BIS)",
+      "edition_or_year": "IS 3025 Series (Part 15-23)",
+      "section_or_chapter": "Inorganic Solids, Organic Solids, and Suspended Matter gravimetric methods (referenced by IS 456:2000 Clause 5.4)",
+      "source_url": null,
+      "applicable_context": "Laboratory distinction between gravimetric inorganic solids, organic solids, suspended matter, and electrical TDS approximations",
+      "verification_status": "citation_verified_full_text_paywalled",
+      "notes": "Cited directly in IS 456:2000 Clause 5.4 as the required gravimetric test suite."
+    },
+    "REF-IS11624-1986": {
+      "reference_id": "REF-IS11624-1986",
+      "title": "IS 11624:1986 Guidelines for the Quality of Irrigation Water",
+      "organization": "Bureau of Indian Standards (BIS)",
+      "edition_or_year": "1986 (Reaffirmed)",
+      "section_or_chapter": "Classification of Salinity (EC), Sodium Hazard (SAR), Residual Sodium Carbonate (RSC), Boron, and Soil Texture Interaction",
+      "source_url": null,
+      "applicable_context": "Indian agro-climatic irrigation evaluation incorporating soil texture (fine/medium/coarse), crop salt tolerance, SAR, RSC, and Boron",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Key salinity/SAR/RSC/Boron band classifications verified from Indian irrigation standard summaries."
+    },
+    "REF-FAO-ID29-1985": {
+      "reference_id": "REF-FAO-ID29-1985",
+      "title": "Water Quality for Agriculture (FAO Irrigation and Drainage Paper No. 29, Rev. 1)",
+      "organization": "Food and Agriculture Organization of the United Nations (FAO) — R.S. Ayers & D.W. Westcot",
+      "edition_or_year": "1985 (Reprinted 1994)",
+      "section_or_chapter": "Salinity, Infiltration (EC/SAR), Specific Ion Toxicity (Chloride, Boron, Sodium), and Crop Tolerance Tables",
+      "source_url": "https://www.fao.org/",
+      "applicable_context": "International agricultural irrigation evaluation of osmotic salinity, soil permeability/sodicity, chloride/boron toxicity, and trace-metal accumulation",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Confirmed structure and salinity/SAR/specific-ion framework from FAO Paper 29 overview."
+    },
+    "REF-CPHEEO-2013-SEW-CH7": {
+      "reference_id": "REF-CPHEEO-2013-SEW-CH7",
+      "title": "Manual on Sewerage and Sewage Treatment Systems — Part A: Engineering (Chapter 7: Recycling and Reuse of Sewage, Table 7.19)",
+      "organization": "Central Public Health and Environmental Engineering Organisation (CPHEEO), Ministry of Urban Development (now MoHUA), Government of India",
+      "edition_or_year": "2013",
+      "section_or_chapter": "Chapter 7 & Table 7.19 (Point-of-Use Non-Potable Reuse Standards)",
+      "source_url": "https://mohua.gov.in/",
+      "applicable_context": "Non-potable urban reuse criteria and dual-plumbing design for toilet flushing, HVAC/industrial cooling make-up, construction, and dust suppression",
+      "verification_status": "metadata_and_summary_verified",
+      "notes": "Point-of-use BOD, TSS, turbidity, fecal coliform, residual chlorine, and NH3-N considerations verified from CPHEEO 2013 summaries."
+    },
+    "REF-IND-PROCESS-ENG-NOTE": {
+      "reference_id": "REF-IND-PROCESS-ENG-NOTE",
+      "title": "Industrial Cooling vs. Boiler & Manufacturing Process Water Engineering Requirements (CPHEEO 2013 / Sector OEM Guidance)",
+      "organization": "CPHEEO Reuse Framework & Standard Thermal/Process Engineering Criteria (ASME/ASTM sector norms)",
+      "edition_or_year": "Current Industrial Water Engineering Practice",
+      "section_or_chapter": "Recirculating Cooling Loops vs. Boiler Feedwater & Sector Process Water Specifications",
+      "source_url": null,
+      "applicable_context": "Why cooling make-up tolerances differ fundamentally from near-zero hardness/silica/TDS boiler feedwater and product-contact manufacturing water",
+      "verification_status": "secondary_engineering_summary",
+      "notes": "Exact internal boiler/OEM caps vary by pressure and manufacturing industry; sector OEM/ASTM lab verification is mandatory."
+    }
+  },
+  "applications": [
+    {
+      "application_id": "UTIL-IND-COOL-01",
+      "application_name": "Industrial Cooling (Make-up Water for Cooling Towers & HVAC)",
+      "description": "Evaporative cooling towers and industrial heat-rejection loops where minerals concentrate over multiple Cycles of Concentration (COC). Treated separately from industrial processing water.",
+      "applicable_standards_or_requirements": [
+        "CPCB Designated Best Use Class E / IS:2296 baseline screen (pH 6.0-8.5, EC <= 2250 uS/cm, TDS <= 2100 mg/L, Chloride <= 600 mg/L, Sulfate <= 1000 mg/L).",
+        "CPHEEO Sewerage & Sewage Treatment Manual (2013) Table 7.19 cooling make-up guidance (control scaling, corrosion, biofilm, and Legionella aerosols)."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Conductivity",
+        "Total Dissolved Solids",
+        "Chloride",
+        "Sulfate",
+        "Iron",
+        "Manganese",
+        "Turbidity",
+        "Chlorine"
+      ],
+      "required_additional_measurements": [
+        "Calcium and Magnesium Hardness (scaling control across cooling cycles)",
+        "Total Alkalinity and Silica (SiO2) to evaluate CaCO3/silicate precipitation indices",
+        "BOD / TSS and Ammoniacal Nitrogen (NH3-N <= ~5 mg/L where copper/brass heat exchangers exist)",
+        "Microbiological / Legionella aerosol risk management and drift-eliminator controls"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Conductivity > 4500 uS/cm or Chloride > 1000 mg/L (without RO/desalination, severe heat-exchanger corrosion and minimal cycles of concentration make direct cooling use impractical)."
+        ],
+        "pretreatment_recoverable_rules": [
+          "pH < 6.0 or pH > 8.5 (acidic corrosion or alkaline scaling; requires pH neutralization before heat-exchanger contact).",
+          "CPCB Class E baseline exceedance (Conductivity > 2250 uS/cm, TDS > 2100 mg/L, Chloride > 600 mg/L, or Sulfate > 1000 mg/L) requiring softening, RO, or antiscalant conditioning.",
+          "Iron > 0.3 mg/L, Manganese > 0.3 mg/L, or Turbidity > 5.0 NTU (fouling of cooling fill and heat-transfer surfaces; requires oxidation/clarification/filtration)."
+        ]
+      },
+      "required_pretreatment": [
+        "pH neutralization to 6.5-8.5 where acidic or strongly alkaline.",
+        "Media filtration and iron/manganese removal where particulate fouling or metal precipitation threatens heat exchangers.",
+        "Softening, antiscalant/corrosion-inhibitor conditioning, and biocide dosing tailored to metallurgy."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Cooling tower drift aerosols can expose workers and nearby neighborhoods to Legionella or concentrated biocides/salts; require biocide control and drift eliminators.",
+        "Cooling-tower blowdown is concentrated in salts and treatment chemicals and must enter industrial ETP/CETP rather than raw storm drains."
+      ],
+      "verification_requirements_before_use": [
+        "Site-specific Cycles of Concentration (COC) scaling/corrosion check (Langelier/Ryznar index using lab Ca, Mg, alkalinity, silica).",
+        "Confirmation that CPCB Class E compliance is supplemented with hardness, NH3-N, and biological fouling tests."
+      ],
+      "reference_ids": [
+        "REF-CPCB-CLASSE-IS2296",
+        "REF-CPHEEO-2013-SEW-CH7",
+        "REF-IND-PROCESS-ENG-NOTE"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-IND-COOL-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "pH neutralization to 6.5-8.5 where acidic or strongly alkaline.",
+          "concise_text": "Adjust pH to 6.5-8.5 if acidic or strongly alkaline."
+        },
+        {
+          "step_id": "UTIL-IND-COOL-01-PRE-S2",
+          "order": 2,
+          "mandatory": false,
+          "text": "Media filtration and iron/manganese removal where particulate fouling or metal precipitation threatens heat exchangers.",
+          "concise_text": "Use media filtration and iron/manganese removal to prevent exchanger fouling."
+        },
+        {
+          "step_id": "UTIL-IND-COOL-01-PRE-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Softening, antiscalant/corrosion-inhibitor conditioning, and biocide dosing tailored to metallurgy.",
+          "concise_text": "Apply softening, antiscalants, and Legionella biocide control; verify COC & hardness."
+        }
+      ]
+    },
+    {
+      "application_id": "UTIL-IND-PROC-01",
+      "application_name": "Industrial Processing (Manufacturing, Rinsing & Boiler Feedwater)",
+      "description": "Direct industrial manufacturing, product washing, chemical/textile formulation, or steam boiler feedwater. Treated separately from cooling water due to strict product-quality, hardness, silica, and dissolved-solids sensitivity.",
+      "applicable_standards_or_requirements": [
+        "No single universal statutory class covers industrial processes; sector-specific OEM, ASME (boilers), ASTM, or food/pharma specifications govern.",
+        "CPHEEO 2013 & Stage 2 industrial_process verification framework."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Total Dissolved Solids",
+        "Conductivity",
+        "Chloride",
+        "Sulfate",
+        "Iron",
+        "Manganese",
+        "Lead",
+        "Copper",
+        "Zinc",
+        "Turbidity",
+        "Color",
+        "Odor"
+      ],
+      "required_additional_measurements": [
+        "Total Hardness (Ca/Mg) and Alkalinity (near-zero required for medium/high-pressure boilers)",
+        "Silica (SiO2) — critical to avoid unremovable glass-like turbine/boiler tube scaling",
+        "Total Organic Carbon (TOC), BOD/COD, and sector-specific microbiological testing",
+        "Equipment OEM / ASME / ASTM tolerance confirmation before plant commissioning"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Direct use in food, beverage, pharmaceutical, electronics, or boiler feedwater without dedicated demineralization/RO and sector certification.",
+          "Elevated toxic heavy metals (Lead > 0.01 mg/L) in any process contacting consumer goods, food equipment, or open worker aerosols without verified removal."
+        ],
+        "pretreatment_recoverable_rules": [
+          "pH < 6.0 or pH > 8.5, TDS > 500 mg/L, Iron > 0.3 mg/L, Manganese > 0.1 mg/L, or Turbidity > 5.0 NTU requiring clarification, softening, ion-exchange demineralization, or RO matched to the target industry."
+        ]
+      },
+      "required_pretreatment": [
+        "pH stabilization, clarification, and iron/manganese removal.",
+        "Ion-exchange softening/demineralization or RO polishing (and deaeration/oxygen scavenging for boiler feed)."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Spent boiler blowdown, demineralizer regeneration brines, and heavy-metal sludges require compliant ETP treatment.",
+        "Worker dermal/inhalation exposure must be evaluated if source water carries toxic metals or high acidity."
+      ],
+      "verification_requirements_before_use": [
+        "Process-specific laboratory testing (Hardness, Silica, Alkalinity, TOC, Microbiological checks) against exact industry equipment tolerances."
+      ],
+      "reference_ids": [
+        "REF-IND-PROCESS-ENG-NOTE",
+        "REF-CPHEEO-2013-SEW-CH7"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-IND-PROC-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "pH stabilization, clarification, and iron/manganese removal.",
+          "concise_text": "Apply pH stabilization, clarification, and iron/manganese removal."
+        },
+        {
+          "step_id": "UTIL-IND-PROC-01-PRE-S2",
+          "order": 2,
+          "mandatory": false,
+          "text": "Ion-exchange softening/demineralization or RO polishing (and deaeration/oxygen scavenging for boiler feed).",
+          "concise_text": "Polish with ion-exchange softening or RO (verify OEM hardness, silica, and TDS limits)."
+        }
+      ]
+    },
+    {
+      "application_id": "UTIL-CONSTR-01",
+      "application_name": "Construction Water (Concrete Mixing and Curing — IS 456:2000)",
+      "description": "Use in plain cement concrete (PCC), reinforced cement concrete (RCC), mortar mixing, and structural curing.",
+      "applicable_standards_or_requirements": [
+        "IS 456:2000 Clause 5.4 & Table 1 (pH >= 6.0; Chloride <= 500 mg/L for RCC and <= 2000 mg/L for PCC; Sulfate <= 400 mg/L; plus IS 3025 solids limits).",
+        "TDS is NOT an equivalent substitute for IS 3025 Total Inorganic Solids (<= 3000 mg/L)."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Chloride",
+        "Sulfate"
+      ],
+      "required_additional_measurements": [
+        "IS 3025 Total Inorganic Solids (<= 3000 mg/L; cannot be inferred from TDS)",
+        "IS 3025 Organic Solids (<= 200 mg/L) and Suspended Matter (<= 2000 mg/L)",
+        "Acidity/alkalinity neutralization test per IS 456 Clause 5.4.1 (0.02 N NaOH / H2SO4 titration limits)",
+        "Initial setting time (< 30 min deviation vs distilled water) and 28-day compressive strength (>= 90% of control cubes)"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Chloride > 2000 mg/L or Sulfate > 400 mg/L without desalination (risks severe steel rebar corrosion, concrete expansion, and structural failure).",
+          "Using unneutralized acidic water (pH < 6.0) directly in cement hydration or structural concrete mixing."
+        ],
+        "pretreatment_recoverable_rules": [
+          "pH < 6.0 (prohibited directly under IS 456; only recoverable for non-structural or verified works after controlled neutralization and concrete trial-cube verification).",
+          "Chloride between 500 mg/L and 2000 mg/L (ineligible for Reinforced Cement Concrete [RCC] containing steel rebar; provisionally restricted to Plain Cement Concrete [PCC] only after IS 3025 solids and trial-cube testing)."
+        ]
+      },
+      "required_pretreatment": [
+        "Controlled neutralization to pH >= 6.0 (typically 6.5-8.5) prior to concrete trial evaluation if acidic.",
+        "Settling/sedimentation if high suspended solids threaten IS 3025 <= 2000 mg/L limit."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Prevent cementitious washout and concrete curing runoff from entering surface water bodies or drains.",
+        "Avoid worker contact with strongly acidic water (pH < 6.0) during mixing or manual curing."
+      ],
+      "verification_requirements_before_use": [
+        "Mandatory IS 3025 Inorganic Solids, Organic Solids, Suspended Matter, and 28-day compressive-strength mortar/concrete cube tests before site approval."
+      ],
+      "reference_ids": [
+        "REF-IS456-2000-CL54",
+        "REF-IS3025-SOLIDS",
+        "REF-CPHEEO-2013-SEW-CH7"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-CONSTR-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Controlled neutralization to pH >= 6.0 (typically 6.5-8.5) prior to concrete trial evaluation if acidic.",
+          "concise_text": "Neutralize acidic water to pH >= 6.0 (target 6.5-8.5) before concrete trials."
+        },
+        {
+          "step_id": "UTIL-CONSTR-01-PRE-S2",
+          "order": 2,
+          "mandatory": false,
+          "text": "Settling/sedimentation if high suspended solids threaten IS 3025 <= 2000 mg/L limit.",
+          "concise_text": "Settle suspended solids and verify IS 3025 inorganic solids (<= 2000 mg/L) in lab."
+        }
+      ]
+    },
+    {
+      "application_id": "UTIL-AGRI-IRR-01",
+      "application_name": "Agricultural Irrigation",
+      "description": "Supplemental or primary agricultural/landscape irrigation evaluated for crop salt tolerance, soil permeability/sodicity, and specific ion/heavy-metal toxicity.",
+      "applicable_standards_or_requirements": [
+        "CPCB Class E / IS:2296 baseline screen (pH 6.0-8.5, EC <= 2250 uS/cm, TDS <= 2100 mg/L, Chloride <= 600 mg/L, Sulfate <= 1000 mg/L).",
+        "IS 11624:1986 & FAO Irrigation Paper 29 (requires soil texture, crop tolerance, SAR, RSC, and Boron verification; CPCB Class E alone does NOT establish suitability)."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Conductivity",
+        "Total Dissolved Solids",
+        "Chloride",
+        "Sulfate",
+        "Fluoride",
+        "Lead",
+        "Copper",
+        "Zinc",
+        "Nitrate"
+      ],
+      "required_additional_measurements": [
+        "Sodium Absorption Ratio (SAR <= 26 Class E ceiling; < 10 low hazard under IS 11624)",
+        "Boron (<= 2.0 mg/L Class E; crop-specific thresholds < 1.0 mg/L for sensitive crops)",
+        "Residual Sodium Carbonate (RSC < 1.5 me/L safe under IS 11624) and Percent Sodium",
+        "Soil texture/drainage classification, crop salt tolerance, and fecal coliform/helminth egg testing for edible or spray-irrigated crops"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Unmitigated toxic heavy metals (Lead > 0.01 mg/L alongside elevated Copper/Zinc accumulation risk on edible crops or shallow aquifers) without agronomy clearance.",
+          "Severe uncorrected acidity (pH < 6.0) combined with very high Fluoride (> 2.0 mg/L): acidic soil conditions increase fluoride mobility, plant uptake, and soil structural damage.",
+          "Extreme salinity (Conductivity > 3000-6000 uS/cm) on poorly drained clay soils without salt-tolerant cropping and leaching plans."
+        ],
+        "pretreatment_recoverable_rules": [
+          "Moderately off-range pH (e.g., 5.5-6.0 or 8.5-9.0) or borderline EC (1500-2250 uS/cm) manageable only with gypsum/lime soil amendments, canal-water blending, and salt-tolerant non-edible crops after agronomy inspection."
+        ]
+      },
+      "required_pretreatment": [
+        "pH neutralization if mildly acidic/alkaline; sedimentation to prevent drip/sprinkler clogging; soil-water blending if salinity is elevated."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Prevent fluoride, nitrate, and heavy-metal leaching into shallow drinking-water wells via irrigation return flows.",
+        "Avoid spray irrigation on raw-eaten produce without verified microbiological safety."
+      ],
+      "verification_requirements_before_use": [
+        "Mandatory laboratory SAR, Boron, RSC, soil texture assessment, crop tolerance matching, and microbial testing before agricultural deployment."
+      ],
+      "reference_ids": [
+        "REF-CPCB-CLASSE-IS2296",
+        "REF-IS11624-1986",
+        "REF-FAO-ID29-1985"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-AGRI-IRR-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "pH neutralization if mildly acidic/alkaline; sedimentation to prevent drip/sprinkler clogging; soil-water blending if salinity is elevated.",
+          "concise_text": "Neutralize extreme pH, settle particulates, and blend high-salinity flows after SAR/Boron lab checks."
+        }
+      ]
+    },
+    {
+      "application_id": "UTIL-TOIL-FLUSH-01",
+      "application_name": "Toilet Flushing (Dual-Plumbing Non-Potable Reuse)",
+      "description": "Closed non-potable institutional, commercial, or municipal building flushing supplied via dedicated purple/color-coded dual plumbing lines.",
+      "applicable_standards_or_requirements": [
+        "CPHEEO Manual on Sewerage and Sewage Treatment Systems (2013) Chapter 7, Table 7.19 & urban dual-plumbing criteria (pH 6.5-8.5, Turbidity <= 5 NTU, BOD <= 10 mg/L, TSS <= 10 mg/L, controlled Fecal Coliform, point-of-use Free Residual Chlorine maintenance target 0.5-1.0 mg/L inside non-potable flushing networks — residual target only, not a dosing rate)."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Turbidity",
+        "Iron",
+        "Manganese",
+        "Chloride",
+        "Total Dissolved Solids",
+        "Color",
+        "Odor",
+        "Chlorine"
+      ],
+      "required_additional_measurements": [
+        "BOD (<= 10 mg/L) and Total Suspended Solids (TSS <= 10 mg/L)",
+        "Fecal Coliform verification (disinfected to CPHEEO / SPCB dual-plumbing reuse limit)",
+        "DPD Free Residual Chlorine verification at non-potable toilet-flushing outlet points (0.5-1.0 mg/L CPHEEO Table 7.19 distribution target for slime/odor/biofilm prevention; verification residual only, NOT a chemical dosing instruction)",
+        "Sensory Color and Odor verification"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Extreme Chloride (> 1000 mg/L) or severe TDS (> 2100 mg/L) without desalination causing rapid corrosion of flush valves, metallic traps, and cistern hardware."
+        ],
+        "pretreatment_recoverable_rules": [
+          "Acidic/alkaline pH (pH < 6.5 or > 8.5, such as pH ~3.1) requiring neutralization to prevent fixture/pipe corrosion and enable disinfection.",
+          "Elevated Iron (> 0.3 mg/L), Manganese (> 0.1 mg/L), or Turbidity (> 5.0 NTU) requiring oxidation/clarification/filtration to avoid permanent porcelain staining and valve clogging."
+        ]
+      },
+      "required_pretreatment": [
+        "pH neutralization to 6.5-8.5.",
+        "Iron/manganese oxidation & media filtration (plus clarification if turbidity > 5 NTU).",
+        "Disinfection with site chlorine-demand control so dedicated non-potable dual-plumbing distribution sustains 0.5-1.0 mg/L Free Residual Chlorine at point of use (effluent target, not fixed dosing)."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Strict physical separation and color coding of dual-plumbing lines with backflow preventers so toilet-flushing water can NEVER cross-connect with potable lines.",
+        "Toilet flushing generates fine aerosols indoors; disinfection and low turbidity are mandatory."
+      ],
+      "verification_requirements_before_use": [
+        "Verification of BOD, TSS, Fecal Coliform, DPD Free Residual Chlorine in dedicated dual-plumbing flushing lines (0.5-1.0 mg/L distribution residual target), pH (6.5-8.5), and absence of foul odor/staining."
+      ],
+      "reference_ids": [
+        "REF-CPHEEO-2013-SEW-CH7",
+        "REF-CPCB-CLASSE-IS2296"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-TOIL-FLUSH-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "pH neutralization to 6.5-8.5.",
+          "concise_text": "Adjust pH to 6.5-8.5 in dedicated dual-plumbing storage."
+        },
+        {
+          "step_id": "UTIL-TOIL-FLUSH-01-PRE-S2",
+          "order": 2,
+          "mandatory": false,
+          "text": "Iron/manganese oxidation & media filtration (plus clarification if turbidity > 5 NTU).",
+          "concise_text": "Oxidize/filter iron, manganese, and turbidity (> 5 NTU) to prevent fixture staining."
+        },
+        {
+          "step_id": "UTIL-TOIL-FLUSH-01-PRE-S3",
+          "order": 3,
+          "mandatory": false,
+          "text": "Disinfection with site chlorine-demand control so dedicated non-potable dual-plumbing distribution sustains 0.5-1.0 mg/L Free Residual Chlorine at point of use (effluent target, not fixed dosing).",
+          "concise_text": "Disinfect via chlorine-demand control and maintain 0.5-1.0 mg/L residual target."
+        }
+      ]
+    },
+    {
+      "application_id": "UTIL-DUST-SUPP-01",
+      "application_name": "Dust Suppression, Road Wetting & Earthwork Compaction",
+      "description": "Municipal tanker spraying for road dust control, soil compaction, and bulk construction-site particulate suppression.",
+      "applicable_standards_or_requirements": [
+        "CPHEEO Manual on Sewerage and Sewage Treatment Systems (2013) urban construction/dust-control guidance (typical pH 6.5-8.5, BOD <= 20-30 mg/L, TSS <= 20-50 mg/L to avoid nozzle clogging, pathogen & runoff controls)."
+      ],
+      "relevant_measured_parameters": [
+        "pH",
+        "Turbidity",
+        "Lead",
+        "Fluoride",
+        "Copper",
+        "Nitrate",
+        "Total Dissolved Solids",
+        "Odor"
+      ],
+      "required_additional_measurements": [
+        "BOD (<= 20-30 mg/L) and TSS (<= 20-50 mg/L to protect spray nozzles and prevent mud slicks)",
+        "Fecal Coliforms / Pathogens (aerosol inhalation protection for workers and pedestrians)",
+        "Sensory Odor check to avoid public nuisance during urban road spraying"
+      ],
+      "preventing_or_restricting_conditions": {
+        "incompatible_rules": [
+          "Elevated toxic heavy metals (Lead > 0.01 mg/L) because evaporating spray deposits respirable metal-laden dust in public areas.",
+          "Unneutralized strongly acidic or corrosive pH (pH < 6.0, e.g. ~3.1) plus severely elevated Fluoride (> 1.5 mg/L) in public aerosols without full neutralization, toxicant review, and SPCB authorization."
+        ],
+        "pretreatment_recoverable_rules": [
+          "Mildly off-neutral pH (6.0-6.5 or 8.5-9.0) or high Turbidity (> 5-10 NTU) manageable via pH buffering and simple settling/straining before tanker filling (provided no toxic metal excess exists)."
+        ]
+      },
+      "required_pretreatment": [
+        "Sedimentation/straining to prevent spray-nozzle clogging.",
+        "pH neutralization to 6.5-8.5 and disinfection where microbial aerosol risks exist."
+      ],
+      "environmental_and_human_exposure_considerations": [
+        "Prevent tanker spray runoff from entering storm drains, lakes, or shallow recharge zones.",
+        "Avoid spraying near food vendors, schools, or pedestrians if residual odor, pathogens, or dissolved fluoride/salts pose inhalation or soil-salinization concerns."
+      ],
+      "verification_requirements_before_use": [
+        "Laboratory TSS, BOD, Fecal Coliform, pH, and trace-metal clearance plus municipal/SPCB reuse approval."
+      ],
+      "reference_ids": [
+        "REF-CPHEEO-2013-SEW-CH7"
+      ],
+      "pretreatment_step_records": [
+        {
+          "step_id": "UTIL-DUST-SUPP-01-PRE-S1",
+          "order": 1,
+          "mandatory": true,
+          "text": "Sedimentation/straining to prevent spray-nozzle clogging.",
+          "concise_text": "Screen and settle coarse solids to prevent spray-nozzle clogging."
+        },
+        {
+          "step_id": "UTIL-DUST-SUPP-01-PRE-S2",
+          "order": 2,
+          "mandatory": false,
+          "text": "pH neutralization to 6.5-8.5 and disinfection where microbial aerosol risks exist.",
+          "concise_text": "Stabilize pH (6.5-8.5) and disinfect where worker aerosol exposure occurs."
+        }
+      ]
+    }
+  ]
+}

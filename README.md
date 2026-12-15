@@ -224,3 +224,47 @@ Hydrophilic is an academic decision-support project.
 Its predictions and AI-generated recommendations should
 not replace certified laboratory testing or official
 water safety assessments.
+
+
+## Application Screenshots
+
+### 1. Home Dashboard
+
+Centralized dashboard providing access to geographical
+water quality monitoring and historical analysis modules.
+
+![Home Dashboard](screenshots/home.png)
+
+### 2. Critical Region Identification
+
+Interactive district-level map of Telangana featuring
+water quality risk classification, monthly water-body
+assessments, prediction probabilities and sample coverage.
+
+![Critical Region Identification](screenshots/critical-region.png)
+
+### 3. Historical Trend Analysis
+
+Water-body-specific historical analysis featuring:
+
+- Safe and unsafe prediction probability trends.
+- Dynamic water quality parameter analysis.
+- Safe and unsafe prediction distribution.
+- Turbidity trends and recorded sample statistics.
+
+![Historical Trend Analysis](screenshots/historical.png)
+
+### 4. AI Water Utilization and Treatment Advisor
+
+AI-assisted decision support featuring:
+
+- Identification of parameters exceeding acceptable limits.
+- Severity-based parameter classification.
+- Comparison against water quality standards.
+- Alternative water utilization recommendations.
+- Supporting references and verification requirements.
+
+![AI Water Advisor](screenshots/ai-advisor.png)
+
+> Screenshots represent demonstration data and model
+> estimates, not official water safety certifications.

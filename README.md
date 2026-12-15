@@ -268,3 +268,11 @@ AI-assisted decision support featuring:
 
 > Screenshots represent demonstration data and model
 > estimates, not official water safety certifications.
+
+## License
+
+This project's original source code is licensed under the
+MIT License. See the [LICENSE](LICENSE) file for details.
+
+Third-party datasets, geographical assets and reference
+materials remain subject to their respective licenses.
